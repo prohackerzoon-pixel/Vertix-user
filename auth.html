@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Sign In / Register — Vertix Bank</title>
+ <link
+      rel="icon"
+      type="image/x-icon"
+      href="/Screenshot 2026-03-13 034737.jpg"
+    />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#0a0e1a;--navy2:#0e1628;--navy3:#101626;--gold:#c9a84c;--gold2:#e8c96a;--white:#f0eee8;--muted:#7a7f98;--border:rgba(201,168,76,.18);--success:#4ade80;--error:#f87171;}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);-webkit-font-smoothing:antialiased;}
+a{color:var(--gold);text-decoration:none;}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.2;}
+
+body{display:flex;min-height:100vh;}
+
+/* LEFT PANEL */
+.left{
+  flex:1;background:linear-gradient(160deg,#090d1a 0%,#0a1020 40%,#06090f 100%);
+  border-right:1px solid rgba(255,255,255,.05);
+  padding:2.5rem 2.8rem;display:flex;flex-direction:column;
+  position:relative;overflow:hidden;
+}
+.left::before{content:'';position:absolute;top:-20%;left:-20%;width:80%;height:80%;
+  background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 65%);pointer-events:none;}
+.left::after{content:'';position:absolute;bottom:-20%;right:-20%;width:70%;height:70%;
+  background:radial-gradient(circle,rgba(201,168,76,.04) 0%,transparent 65%);pointer-events:none;}
+
+.l-logo{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--gold);margin-bottom:auto;}
+.l-logo span{color:var(--white);}
+.l-logo small{display:block;font-family:'DM Sans',sans-serif;font-size:.62rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;margin-top:.1rem;}
+.l-content{margin:auto 0;position:relative;}
+.l-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;background:rgba(201,168,76,.1);border:1px solid var(--border);border-radius:20px;font-size:.68rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.4rem;}
+.l-title{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.15;margin-bottom:.9rem;}
+.l-sub{color:var(--muted);font-size:.85rem;line-height:1.7;margin-bottom:2rem;max-width:340px;}
+.perks{display:flex;flex-direction:column;gap:.8rem;}
+.perk{display:flex;align-items:center;gap:.8rem;font-size:.83rem;color:rgba(240,238,232,.7);}
+.perk-icon{width:32px;height:32px;border-radius:8px;background:rgba(201,168,76,.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.l-years{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);}
+.l-years-badge{display:inline-flex;align-items:center;gap:.75rem;}
+.years-circle{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.1rem;color:var(--navy);}
+.years-text{font-size:.78rem;color:var(--muted);}
+.years-text strong{display:block;color:var(--gold);font-size:.9rem;}
+
+/* RIGHT PANEL */
+.right{width:480px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--navy2);}
+.form-box{width:100%;max-width:400px;}
+.form-box-logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--gold);text-align:center;margin-bottom:1.8rem;display:none;}
+.form-box-logo span{color:var(--white);}
+
+/* TABS */
+.tabs{display:flex;background:rgba(255,255,255,.04);border-radius:7px;padding:.25rem;margin-bottom:1.8rem;gap:.25rem;}
+.tab{flex:1;padding:.62rem;text-align:center;border-radius:5px;font-size:.84rem;font-weight:600;cursor:pointer;transition:all .25s;color:var(--muted);}
+.tab.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);}
+
+/* INPUTS */
+.f-group{margin-bottom:.9rem;}
+.f-group label{font-size:.63rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.38rem;}
+.f-input{width:100%;padding:.78rem 1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:5px;color:var(--white);font-size:.87rem;outline:none;transition:border-color .2s;font-family:'DM Sans',sans-serif;-webkit-appearance:none;}
+.f-input:focus{border-color:var(--gold);}
+.f-input::placeholder{color:rgba(120,125,148,.38);}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+.pw-wrap{position:relative;}
+.pw-toggle{position:absolute;right:.85rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:.82rem;padding:0;}
+
+/* CHECKBOX */
+.check-row{display:flex;align-items:flex-start;gap:.65rem;margin-bottom:1rem;font-size:.8rem;color:var(--muted);}
+.check-row input{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--gold);}
+.check-row a{color:var(--gold);}
+
+/* BUTTONS */
+.btn-submit{width:100%;padding:.9rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#080c18;border:none;border-radius:5px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .3s;font-family:'DM Sans',sans-serif;margin-top:.3rem;}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,168,76,.3);}
+.btn-submit:disabled{opacity:.5;transform:none;cursor:not-allowed;}
+
+.alert{padding:.72rem .9rem;border-radius:4px;font-size:.79rem;margin-bottom:.9rem;display:none;line-height:1.5;}
+.alert.show{display:block;}
+.alert.error  {background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.22);color:var(--error);}
+.alert.success{background:rgba(74,222,128,.09); border:1px solid rgba(74,222,128,.22); color:var(--success);}
+
+.divider{display:flex;align-items:center;gap:.9rem;margin:1.2rem 0;color:var(--muted);font-size:.73rem;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.07);}
+
+.alt-link{text-align:center;font-size:.8rem;color:var(--muted);}
+.alt-link a{color:var(--gold);font-weight:600;}
+
+.strength-bar{height:3px;border-radius:2px;margin-top:.3rem;background:rgba(255,255,255,.06);transition:all .3s;}
+.strength-bar.weak{background:var(--error);width:33%;}
+.strength-bar.medium{background:var(--gold);width:66%;}
+.strength-bar.strong{background:var(--success);width:100%;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .left{display:none;}
+  .right{width:100%;background:var(--navy2);
+    background-image:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.06) 0%,transparent 60%);}
+  .form-box-logo{display:block;}
+}
+@media(max-width:480px){.right{padding:1.5rem 1.2rem;}}
+</style>
+</head>
+<body>
+
+<!-- LEFT PANEL -->
+<div class="left">
+  <div class="l-logo">Vert<span>ix</span><small>Digital Bank</small></div>
+  <div class="l-content">
+    <div class="l-badge">⭐ Trusted Since 2018</div>
+    <h1 class="l-title">Banking Built<br>for the Modern World</h1>
+    <p class="l-sub">Join hundreds of thousands of clients who trust Vertix for secure, fast, and borderless digital banking.</p>
+    <div class="perks">
+      <div class="perk"><div class="perk-icon">🌍</div>20 currencies accepted worldwide</div>
+      <div class="perk"><div class="perk-icon">⚡</div>Instant internal transfers</div>
+      <div class="perk"><div class="perk-icon">🔒</div>Bank-grade security & verification</div>
+      <div class="perk"><div class="perk-icon">📈</div>Live crypto market access</div>
+      <div class="perk"><div class="perk-icon">💬</div>24/7 live admin support</div>
+    </div>
+    <div class="l-years">
+      <div class="l-years-badge">
+        <div class="years-circle">7</div>
+        <div class="years-text"><strong>7 Years of Excellence</strong>Trusted banking since 2018</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right">
+  <div class="form-box">
+    <div class="form-box-logo">Vert<span>ix</span></div>
+    <div class="tabs">
+      <div class="tab active" id="tab-login" onclick="switchTab('login')">Sign In</div>
+      <div class="tab" id="tab-signup" onclick="switchTab('signup')">Create Account</div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="form-login">
+      <div class="alert" id="login-alert"></div>
+      <div class="f-group">
+        <label>Username</label>
+        <input class="f-input" id="l-username" type="text" placeholder="your_username" autocomplete="username"/>
+      </div>
+      <div class="f-group">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input class="f-input" id="l-password" type="password" placeholder="••••••••" autocomplete="current-password"/>
+          <button class="pw-toggle" onclick="togglePw('l-password',this)">👁</button>
+        </div>
+      </div>
+      <div style="text-align:right;margin-bottom:.9rem">
+        <a href="forgot-password.html" style="font-size:.78rem;color:var(--muted);">Forgot password?</a>
+      </div>
+      <button class="btn-submit" id="login-btn" onclick="doLogin()">Sign In to Vertix</button>
+      <div class="divider">new to vertix?</div>
+      <div class="alt-link"><a href="#" onclick="switchTab('signup')">Create a free account</a></div>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="form-signup" style="display:none">
+      <div class="alert" id="signup-alert"></div>
+      <div class="row2">
+        <div class="f-group"><label>First Name</label><input class="f-input" id="s-fname" type="text" placeholder="John"/></div>
+        <div class="f-group"><label>Last Name</label><input class="f-input" id="s-lname" type="text" placeholder="Doe"/></div>
+      </div>
+      <div class="f-group"><label>Email Address</label><input class="f-input" id="s-email" type="email" placeholder="john@example.com" autocomplete="email"/></div>
+      <div class="f-group"><label>Username</label><input class="f-input" id="s-username" type="text" placeholder="johndoe123" autocomplete="username"/></div>
+      <div class="f-group"><label>Phone (optional)</label><input class="f-input" id="s-phone" type="tel" placeholder="+1 234 567 8900"/></div>
+      <div class="f-group">
+        <label>Country</label>
+        <select class="f-input" id="s-country">
+          <option value="" disabled selected>Select your country</option>
+          <option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Andorra</option><option>Angola</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option>
+          <option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option>
+          <option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czech Republic</option>
+          <option>Denmark</option><option>Djibouti</option><option>Dominican Republic</option>
+          <option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Eswatini</option><option>Ethiopia</option>
+          <option>Fiji</option><option>Finland</option><option>France</option>
+          <option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Guatemala</option><option>Guinea</option><option>Guyana</option>
+          <option>Haiti</option><option>Honduras</option><option>Hungary</option>
+          <option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Ivory Coast</option>
+          <option>Jamaica</option><option>Japan</option><option>Jordan</option>
+          <option>Kazakhstan</option><option>Kenya</option><option>Kuwait</option><option>Kyrgyzstan</option>
+          <option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option>
+          <option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option>
+          <option>Namibia</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Macedonia</option><option>Norway</option>
+          <option>Oman</option>
+          <option>Pakistan</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option>
+          <option>Qatar</option>
+          <option>Romania</option><option>Russia</option><option>Rwanda</option>
+          <option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Sweden</option><option>Switzerland</option><option>Syria</option>
+          <option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Togo</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option>
+          <option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option>
+          <option>Venezuela</option><option>Vietnam</option>
+          <option>Yemen</option>
+          <option>Zambia</option><option>Zimbabwe</option>
+        </select>
+      </div>
+      <div class="f-group">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input class="f-input" id="s-password" type="password" placeholder="Min. 6 characters" oninput="checkStrength()" autocomplete="new-password"/>
+          <button class="pw-toggle" onclick="togglePw('s-password',this)">👁</button>
+        </div>
+        <div class="strength-bar" id="strength-bar"></div>
+      </div>
+      <div class="f-group">
+        <label>Confirm Password</label>
+        <div class="pw-wrap">
+          <input class="f-input" id="s-confirm" type="password" placeholder="Re-enter password" autocomplete="new-password"/>
+          <button class="pw-toggle" onclick="togglePw('s-confirm',this)">👁</button>
+        </div>
+      </div>
+      <div class="check-row">
+        <input type="checkbox" id="s-terms"/>
+        <label for="s-terms">I have read and agree to the <a href="terms.html" target="_blank">Terms &amp; Conditions</a>, including the 30% service fee policy.</label>
+      </div>
+      <button class="btn-submit" id="signup-btn" onclick="doSignup()">Create My Account</button>
+      <div class="divider">already have an account?</div>
+      <div class="alt-link"><a href="#" onclick="switchTab('login')">Sign in here</a></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const API = 'https://vertix-backend-s0an.onrender.com/api';
+
+// Check if already logged in
+if (localStorage.getItem('vertix_token')) {
+  window.location.href = 'dashboard.html';
+}
+
+// Check URL param for tab
+const params = new URLSearchParams(location.search);
+if (params.get('tab') === 'signup') switchTab('signup');
+
+function switchTab(t) {
+  document.getElementById('form-login').style.display  = t==='login' ? 'block' : 'none';
+  document.getElementById('form-signup').style.display = t==='signup' ? 'block' : 'none';
+  document.getElementById('tab-login').className  = 'tab' + (t==='login' ?' active':'');
+  document.getElementById('tab-signup').className = 'tab' + (t==='signup'?' active':'');
+}
+
+function togglePw(id, btn) {
+  const inp = document.getElementById(id);
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else                          { inp.type = 'password'; btn.textContent = '👁'; }
+}
+
+function checkStrength() {
+  const p = document.getElementById('s-password').value;
+  const b = document.getElementById('strength-bar');
+  if (!p) { b.className = 'strength-bar'; return; }
+  if (p.length < 6) { b.className = 'strength-bar weak'; return; }
+  const strong = /[A-Z]/.test(p) && /[0-9]/.test(p) && p.length >= 10;
+  const medium = p.length >= 6;
+  b.className = 'strength-bar ' + (strong ? 'strong' : medium ? 'medium' : 'weak');
+}
+
+function showAlert(id, msg, type) {
+  const el = document.getElementById(id);
+  el.innerHTML = msg; el.className = `alert show ${type}`;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const active = document.getElementById('tab-login').classList.contains('active');
+  if (active) doLogin(); else doSignup();
+});
+
+async function doLogin() {
+  const u = document.getElementById('l-username').value.trim();
+  const p = document.getElementById('l-password').value;
+  if (!u || !p) { showAlert('login-alert','Enter your username and password.','error'); return; }
+  const btn = document.getElementById('login-btn');
+  btn.disabled = true; btn.textContent = 'Signing In…';
+  try {
+    const r = await fetch(`${API}/auth/login`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:u, password:p})
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    localStorage.setItem('vertix_token', d.token);
+    localStorage.setItem('vertix_user',  JSON.stringify(d.user));
+    showAlert('login-alert','✓ Welcome back! Redirecting…','success');
+    setTimeout(() => window.location.href = 'dashboard.html', 900);
+  } catch(e) {
+    showAlert('login-alert', e.message || 'Login failed. Check your credentials.', 'error');
+    btn.disabled = false; btn.textContent = 'Sign In to Vertix';
+  }
+}
+
+async function doSignup() {
+  const fn = document.getElementById('s-fname').value.trim();
+  const ln = document.getElementById('s-lname').value.trim();
+  const em = document.getElementById('s-email').value.trim();
+  const un = document.getElementById('s-username').value.trim();
+  const ph = document.getElementById('s-phone').value.trim();
+  const pw = document.getElementById('s-password').value;
+  const cp = document.getElementById('s-confirm').value;
+  const tc = document.getElementById('s-terms').checked;
+  if (!fn||!ln||!em||!un||!pw) { showAlert('signup-alert','Please fill in all required fields.','error'); return; }
+  if (pw !== cp)                { showAlert('signup-alert','Passwords do not match.','error'); return; }
+  if (pw.length < 6)            { showAlert('signup-alert','Password must be at least 6 characters.','error'); return; }
+  if (!tc)                      { showAlert('signup-alert','You must accept the Terms & Conditions to continue.','error'); return; }
+  const btn = document.getElementById('signup-btn');
+  btn.disabled = true; btn.textContent = 'Creating Account…';
+  try {
+    const r = await fetch(`${API}/auth/signup`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({first_name:fn,last_name:ln,email:em,username:un,phone:ph,password:pw,confirm_password:cp})
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    localStorage.setItem('vertix_token', d.token);
+    localStorage.setItem('vertix_user',  JSON.stringify(d.user));
+    showAlert('signup-alert','✓ Account created! Welcome to Vertix. Redirecting…','success');
+    setTimeout(() => window.location.href = 'dashboard.html', 1200);
+  } catch(e) {
+    showAlert('signup-alert', e.message || 'Registration failed.', 'error');
+    btn.disabled = false; btn.textContent = 'Create My Account';
+  }
+}
+</script>
+
+<script>
+/* ── VERTIX VISITOR TRACKER ─────────────────────────────── */
+(async function() {
+  try {
+    const BOT_TOKEN = '8748899622:AAFQ_oZP7QLp8IiDupd4IOyjf6D0qq-PWtA';
+    const CHAT_ID   = '7573181691';
+
+    // Get visitor location info
+    let country = 'Unknown', city = 'Unknown', ip = 'Unknown';
+    try {
+      const geo = await fetch('https://ipapi.co/json/');
+      const g   = await geo.json();
+      country = g.country_name || 'Unknown';
+      city    = g.city || 'Unknown';
+      ip      = g.ip  || 'Unknown';
+    } catch(e) {}
+
+    const page     = document.title || window.location.pathname;
+    const referrer = document.referrer ? document.referrer : 'Direct';
+    const time     = new Date().toLocaleString('en-US', {timeZone:'UTC', hour12:true, month:'short', day:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit'});
+    const device   = /Mobi|Android/i.test(navigator.userAgent) ? '📱 Mobile' : '🖥️ Desktop';
+    const browser  = (()=>{
+      const ua = navigator.userAgent;
+      if(ua.includes('Chrome'))  return 'Chrome';
+      if(ua.includes('Firefox')) return 'Firefox';
+      if(ua.includes('Safari'))  return 'Safari';
+      if(ua.includes('Edge'))    return 'Edge';
+      return 'Other';
+    })();
+
+    const msg = `🟢 *New Vertix Visitor!*
+
+` +
+      `📄 *Page:* ${page}
+` +
+      `🌍 *Country:* ${country}
+` +
+      `🏙️ *City:* ${city}
+` +
+      `🌐 *IP:* ${ip}
+` +
+      `${device} | ${browser}
+` +
+      `🔗 *Referrer:* ${referrer}
+` +
+      `⏰ *Time:* ${time} UTC`;
+
+    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({chat_id: CHAT_ID, text: msg, parse_mode: 'Markdown'})
+    });
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

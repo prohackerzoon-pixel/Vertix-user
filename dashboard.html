@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dashboard — Vertix Bank</title>
+ <link
+      rel="icon"
+      type="image/x-icon"
+      href="/Screenshot 2026-03-13 034737.jpg"
+    />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0a0e1a;--navy2:#0e1628;--navy3:#121c30;--navy4:#1a2340;
+  --gold:#c9a84c;--gold2:#e8c96a;
+  --white:#f0eee8;--muted:#7a7f98;
+  --border:rgba(201,168,76,.18);
+  --success:#4ade80;--error:#f87171;--warning:#fbbf24;--info:#818cf8;
+  --sb:260px;
+}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.2;}
+a{color:var(--gold);text-decoration:none;}
+button,input,select,textarea{font-family:'DM Sans',sans-serif;}
+ul{list-style:none;}
+
+/* ── LAYOUT ─────────────────────── */
+#app{display:flex;min-height:100vh;}
+.sb{
+  width:var(--sb);background:var(--navy2);border-right:1px solid rgba(255,255,255,.05);
+  position:fixed;top:0;left:0;bottom:0;z-index:100;display:flex;flex-direction:column;
+  overflow-y:auto;transition:transform .3s ease;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.1) transparent;
+}
+.sb-logo{padding:1.4rem;border-bottom:1px solid rgba(255,255,255,.05);font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:700;color:var(--gold);flex-shrink:0;}
+.sb-logo span{color:var(--white);}
+.sb-logo small{display:block;font-family:'DM Sans',sans-serif;font-size:.6rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;}
+.sb-nav{flex:1;padding:.5rem 0;}
+.sb-sect{font-size:.57rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;padding:.5rem 1.3rem;margin-top:.4rem;}
+.sb-item{
+  display:flex;align-items:center;gap:.7rem;padding:.62rem 1.3rem;
+  color:var(--muted);font-size:.83rem;font-weight:500;border-left:2px solid transparent;
+  cursor:pointer;transition:all .2s;user-select:none;
+}
+.sb-item:hover{color:var(--white);background:rgba(255,255,255,.03);}
+.sb-item.active{color:var(--gold);border-left-color:var(--gold);background:rgba(201,168,76,.07);}
+.sb-icon{font-size:.92rem;width:18px;text-align:center;flex-shrink:0;}
+.sb-badge{margin-left:auto;background:var(--error);color:#fff;border-radius:10px;font-size:.56rem;font-weight:700;padding:.1rem .35rem;display:none;}
+.sb-badge.on{display:inline;}
+.sb-footer{padding:.9rem;border-top:1px solid rgba(255,255,255,.05);flex-shrink:0;}
+.logout-btn{width:100%;padding:.6rem;background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.18);border-radius:4px;color:var(--error);font-size:.79rem;cursor:pointer;transition:all .2s;}
+.logout-btn:hover{background:rgba(248,113,113,.16);}
+
+.main{margin-left:var(--sb);flex:1;display:flex;flex-direction:column;}
+.topbar{padding:.8rem 1.6rem;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:.75rem;background:rgba(10,14,26,.94);backdrop-filter:blur(14px);position:sticky;top:0;z-index:50;flex-wrap:wrap;}
+.hamburger{display:none;background:none;border:none;flex-direction:column;gap:5px;padding:4px;cursor:pointer;flex-shrink:0;}
+.hamburger span{width:20px;height:2px;background:var(--white);border-radius:2px;display:block;}
+.topbar-title{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600;flex:1;}
+.topbar-right{display:flex;align-items:center;gap:.65rem;}
+.user-pill{display:flex;align-items:center;gap:.5rem;padding:.3rem .75rem;background:rgba(201,168,76,.08);border:1px solid var(--border);border-radius:20px;font-size:.76rem;cursor:pointer;transition:all .2s;}
+.user-pill:hover{background:rgba(201,168,76,.14);}
+.user-av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;color:var(--navy);}
+.notif-btn{position:relative;background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:.2rem;transition:color .2s;}
+.notif-btn:hover{color:var(--white);}
+.notif-dot{position:absolute;top:0;right:0;width:8px;height:8px;background:var(--error);border-radius:50%;border:2px solid var(--navy2);display:none;}
+.notif-dot.on{display:block;}
+.content{padding:1.3rem 1.6rem;flex:1;}
+.panel{display:none;}
+.panel.active{display:block;animation:pIn .3s ease;}
+@keyframes pIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── COMPONENTS ─────────────────── */
+.card{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:9px;overflow:hidden;margin-bottom:1.3rem;}
+.card-header{padding:.9rem 1.3rem;border-bottom:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;}
+.card-body{padding:1.3rem;}
+
+.f-group{margin-bottom:.9rem;}
+.f-group label{font-size:.62rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:.38rem;}
+.f-input{width:100%;padding:.75rem .9rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:5px;color:var(--white);font-size:.86rem;outline:none;transition:border-color .2s;-webkit-appearance:none;}
+.f-input:focus{border-color:var(--gold);}
+.f-input::placeholder{color:rgba(120,125,148,.38);}
+.f-input option{background:var(--navy2);}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;padding:.58rem 1.1rem;border-radius:4px;font-size:.8rem;font-weight:600;border:none;cursor:pointer;transition:all .25s;letter-spacing:.02em;white-space:nowrap;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(201,168,76,.28);}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--gold);}
+.btn-ghost:hover{background:rgba(201,168,76,.07);}
+.btn-full{width:100%;}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important;}
+
+.alert{padding:.7rem .9rem;border-radius:4px;font-size:.79rem;margin-bottom:.85rem;display:none;line-height:1.5;}
+.alert.show{display:block;}
+.alert.error  {background:rgba(248,113,113,.09);border:1px solid rgba(248,113,113,.22);color:var(--error);}
+.alert.success{background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.22);color:var(--success);}
+.alert.info   {background:rgba(201,168,76,.07);border:1px solid var(--border);color:var(--gold);}
+
+.badge{display:inline-block;padding:.18rem .5rem;border-radius:3px;font-size:.63rem;font-weight:700;letter-spacing:.04em;}
+.badge.pending   {background:rgba(251,191,36,.12);color:var(--warning);}
+.badge.completed,.badge.approved,.badge.active{background:rgba(74,222,128,.1);color:var(--success);}
+.badge.rejected  {background:rgba(248,113,113,.1);color:var(--error);}
+.badge.deposit   {background:rgba(74,222,128,.1);color:var(--success);}
+.badge.transfer  {background:rgba(201,168,76,.1);color:var(--gold);}
+.badge.withdrawal{background:rgba(248,113,113,.08);color:#fca5a5;}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;min-width:480px;}
+th{padding:.6rem 1rem;font-size:.59rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.05);text-align:left;background:rgba(255,255,255,.015);}
+td{padding:.8rem 1rem;font-size:.81rem;border-bottom:1px solid rgba(255,255,255,.03);vertical-align:middle;}
+tr:last-child td{border:none;}
+tr:hover td{background:rgba(255,255,255,.014);}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--muted);font-size:.82rem;}
+
+/* ── OVERVIEW ─────────────────── */
+.balance-card{background:linear-gradient(135deg,#0e1a32,#12203e);border:1px solid var(--border);border-radius:12px;padding:1.8rem;margin-bottom:1.3rem;position:relative;overflow:hidden;}
+.balance-card::before{content:'';position:absolute;top:-30%;right:-10%;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.08) 0%,transparent 70%);}
+.balance-label{font-size:.65rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.4rem;}
+.balance-amt{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:.3rem;}
+.balance-acc{font-size:.75rem;color:var(--muted);font-family:'DM Sans',monospace;letter-spacing:.08em;}
+.balance-actions{display:flex;gap:.7rem;margin-top:1.4rem;flex-wrap:wrap;}
+.quick-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:1.3rem;}
+.qs{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:1rem;}
+.qs-label{font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem;}
+.qs-val{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;}
+
+/* ── CRYPTO ─────────────────── */
+.crypto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;}
+.coin-card{background:var(--navy3);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:1.2rem;transition:border-color .3s;}
+.coin-card:hover{border-color:var(--border);}
+.coin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+.coin-icon{font-size:1.4rem;}
+.coin-name{font-size:.82rem;font-weight:600;}
+.coin-sym{font-size:.68rem;color:var(--muted);}
+.coin-price{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;margin-bottom:.3rem;}
+.coin-change{font-size:.75rem;font-weight:600;}
+.coin-change.pos{color:var(--success);}
+.coin-change.neg{color:var(--error);}
+.mini-chart{height:40px;margin-top:.75rem;opacity:.7;}
+
+/* ── CHAT ─────────────────── */
+.chat-box{background:var(--navy2);border:1px solid rgba(255,255,255,.06);border-radius:9px;overflow:hidden;height:500px;display:flex;flex-direction:column;}
+.chat-header{padding:.85rem 1.2rem;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:.75rem;}
+.chat-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--navy);font-weight:800;flex-shrink:0;}
+.chat-info h4{font-size:.88rem;font-weight:600;font-family:'Cormorant Garamond',serif;}
+.chat-info p{font-size:.68rem;color:var(--success);}
+.chat-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.1) transparent;}
+.msg{max-width:78%;display:flex;flex-direction:column;gap:.15rem;}
+.msg.mine{align-self:flex-end;align-items:flex-end;}
+.msg.theirs{align-self:flex-start;align-items:flex-start;}
+.bubble{padding:.6rem .85rem;border-radius:12px;font-size:.81rem;line-height:1.55;word-break:break-word;}
+.msg.mine .bubble{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);font-weight:500;border-radius:12px 12px 2px 12px;}
+.msg.theirs .bubble{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07);border-radius:12px 12px 12px 2px;}
+.msg.theirs .bubble.code-bubble{background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.2);white-space:pre-line;font-family:monospace;}
+.msg-time{font-size:.6rem;color:var(--muted);}
+.chat-img{max-width:180px;border-radius:8px;cursor:pointer;margin-top:.25rem;}
+.chat-input-row{padding:.7rem .9rem;border-top:1px solid rgba(255,255,255,.05);display:flex;gap:.5rem;align-items:flex-end;}
+.chat-ta{flex:1;padding:.58rem .82rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:var(--white);font-size:.81rem;resize:none;outline:none;min-height:36px;max-height:80px;line-height:1.4;}
+.chat-ta:focus{border-color:var(--gold);}
+.chat-ta::placeholder{color:rgba(120,125,148,.38);}
+.chat-actions{display:flex;gap:.4rem;align-items:flex-end;}
+.chat-file-btn,.chat-send-btn{width:34px;height:34px;border-radius:7px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .2s;}
+.chat-file-btn{background:rgba(255,255,255,.07);color:var(--muted);}
+.chat-file-btn:hover{background:rgba(255,255,255,.12);}
+.chat-send-btn{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy);}
+.chat-send-btn:hover{transform:scale(1.06);}
+
+/* ── WITHDRAWAL MODAL ─────────── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:500;display:none;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(8px);}
+.modal-bg.open{display:flex;}
+.modal{background:var(--navy2);border:1px solid var(--border);border-radius:14px;padding:2rem;width:100%;max-width:480px;position:relative;max-height:90vh;overflow-y:auto;}
+.modal-close{position:absolute;top:.9rem;right:.9rem;background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;}
+.modal-close:hover{color:var(--white);}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin-bottom:.3rem;}
+.modal .sub{color:var(--muted);font-size:.81rem;margin-bottom:1.5rem;line-height:1.6;}
+.wd-steps{display:flex;gap:0;margin-bottom:1.5rem;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);}
+.wd-step{flex:1;padding:.6rem .3rem;text-align:center;font-size:.65rem;color:var(--muted);transition:all .3s;}
+.wd-step.active{background:rgba(201,168,76,.12);color:var(--gold);font-weight:600;}
+.wd-step.done{background:rgba(74,222,128,.08);color:var(--success);}
+.wd-step-icon{display:block;font-size:1rem;margin-bottom:.15rem;}
+.fee-preview{background:rgba(201,168,76,.06);border:1px solid var(--border);border-radius:7px;padding:1rem;margin-bottom:1.1rem;font-size:.82rem;}
+.fee-row{display:flex;justify-content:space-between;padding:.2rem 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.fee-row:last-child{border:none;font-weight:700;color:var(--success);margin-top:.2rem;}
+
+/* ── NOTIFICATIONS ────────── */
+.notif-list{display:flex;flex-direction:column;gap:.65rem;}
+.notif-item{display:flex;gap:.85rem;align-items:flex-start;padding:1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:7px;transition:border-color .2s;}
+.notif-item.unread{border-color:rgba(201,168,76,.2);background:rgba(201,168,76,.04);}
+.notif-dot2{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:.35rem;flex-shrink:0;}
+.notif-content h4{font-size:.85rem;font-weight:600;margin-bottom:.18rem;}
+.notif-content p{font-size:.78rem;color:var(--muted);line-height:1.5;}
+.notif-time{font-size:.65rem;color:var(--muted);margin-left:auto;flex-shrink:0;white-space:nowrap;}
+
+/* ── TOAST ─────────────────── */
+#toasts{position:fixed;top:1rem;right:1rem;z-index:9998;display:flex;flex-direction:column;gap:.6rem;pointer-events:none;max-width:320px;}
+.toast{background:rgba(10,14,26,.97);border-radius:7px;padding:.8rem .95rem;display:flex;gap:.65rem;align-items:flex-start;pointer-events:all;transform:translateX(120%);opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 32px rgba(0,0,0,.5);border-left:3px solid;}
+.toast.show{transform:translateX(0);opacity:1;}
+.toast.success{border-color:var(--success);}
+.toast.error  {border-color:var(--error);}
+.toast.info   {border-color:var(--gold);}
+.t-icon{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;}
+.t-title{font-size:.8rem;font-weight:600;color:var(--white);margin-bottom:.08rem;}
+.t-msg{font-size:.72rem;color:var(--muted);line-height:1.4;}
+
+/* ── VERA CHAT WIDGET ─────── */
+#vera-widget{position:fixed;bottom:1.4rem;right:1.4rem;z-index:300;}
+.vera-toggle{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;cursor:pointer;font-size:1.3rem;box-shadow:0 8px 28px rgba(201,168,76,.4);transition:transform .2s;}
+.vera-toggle:hover{transform:scale(1.08);}
+.vera-panel{position:absolute;bottom:64px;right:0;width:320px;background:var(--navy2);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6);display:none;flex-direction:column;}
+.vera-panel.open{display:flex;}
+.vera-head{padding:.9rem 1.1rem;background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(201,168,76,.08));border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem;}
+.vera-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--navy);}
+.vera-info h4{font-size:.88rem;font-weight:700;color:var(--gold);}
+.vera-info p{font-size:.65rem;color:var(--muted);}
+.vera-msgs{flex:1;overflow-y:auto;padding:.9rem;height:260px;display:flex;flex-direction:column;gap:.6rem;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.1) transparent;}
+.vera-msg{font-size:.79rem;line-height:1.55;}
+.vera-msg.vera{background:rgba(201,168,76,.08);border:1px solid var(--border);border-radius:10px 10px 10px 2px;padding:.6rem .8rem;max-width:92%;}
+.vera-msg.user{background:rgba(255,255,255,.06);border-radius:10px 10px 2px 10px;padding:.6rem .8rem;max-width:92%;align-self:flex-end;color:var(--muted);}
+.vera-typing{padding:.5rem .8rem;background:rgba(201,168,76,.05);border-radius:10px;max-width:60%;}
+.vera-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;animation:vdot 1.2s infinite;}
+.vera-dot:nth-child(2){animation-delay:.2s;}
+.vera-dot:nth-child(3){animation-delay:.4s;}
+@keyframes vdot{0%,60%,100%{opacity:.3;transform:scale(.8)}30%{opacity:1;transform:scale(1.1)}}
+.vera-input-row{padding:.65rem .9rem;border-top:1px solid rgba(255,255,255,.06);display:flex;gap:.5rem;}
+.vera-input{flex:1;padding:.5rem .75rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:7px;color:var(--white);font-size:.79rem;outline:none;}
+.vera-input:focus{border-color:var(--gold);}
+.vera-input::placeholder{color:rgba(120,125,148,.38);}
+.vera-send{width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;cursor:pointer;font-size:.8rem;color:var(--navy);}
+
+
+/* ── ACTIVITY POPUP ─────────── */
+.activity-popup{
+  position:fixed;bottom:1.5rem;left:1.5rem;z-index:290;
+  background:rgba(10,14,26,.96);border:1px solid var(--border);border-radius:10px;
+  padding:.85rem 1.1rem;display:flex;align-items:center;gap:.75rem;
+  box-shadow:0 12px 36px rgba(0,0,0,.5);backdrop-filter:blur(14px);
+  transform:translateX(-120%);opacity:0;transition:all .5s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;max-width:280px;
+}
+.activity-popup.show{transform:translateX(0);opacity:1;}
+.ap-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:var(--navy);flex-shrink:0;}
+.ap-body{}
+.ap-name{font-size:.78rem;font-weight:600;color:var(--white);}
+.ap-action{font-size:.7rem;color:var(--muted);}
+
+/* ── SIDEBAR MOBILE ─────────── */
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;}
+.sb-overlay.open{display:block;}
+#sb-close{display:none;position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;}
+
+/* ── RESPONSIVE ─────────────── */
+@media(max-width:1000px){.quick-stats{grid-template-columns:1fr 1fr;}}
+@media(max-width:860px){
+  .sb{transform:translateX(-100%);}
+  .sb.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .hamburger{display:flex;}
+  #sb-close{display:block;}
+}
+@media(max-width:640px){
+  .content{padding:1rem;}
+  .topbar{padding:.7rem 1rem;}
+  .quick-stats{grid-template-columns:1fr;}
+  .f-row{grid-template-columns:1fr;}
+  .vera-panel{width:280px;right:-10px;}
+  .balance-amt{font-size:2.2rem;}
+}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+
+<div id="app">
+  <!-- SB OVERLAY -->
+  <div class="sb-overlay" id="sb-overlay" onclick="closeSb()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sb" id="sidebar">
+    <button id="sb-close" onclick="closeSb()">✕</button>
+    <div class="sb-logo">Vert<span>ix</span><small>Digital Bank</small></div>
+    <nav class="sb-nav">
+      <div class="sb-sect">Account</div>
+      <div class="sb-item active" onclick="nav('overview')"><span class="sb-icon">🏠</span>Overview</div>
+      <div class="sb-item" onclick="nav('deposit')"><span class="sb-icon">📥</span>Deposit</div>
+      <div class="sb-item" onclick="nav('transfer')"><span class="sb-icon">↗️</span>Transfer</div>
+      <div class="sb-item" onclick="nav('withdraw')"><span class="sb-icon">🏦</span>Withdraw</div>
+      <div class="sb-sect">History</div>
+      <div class="sb-item" onclick="nav('transactions')"><span class="sb-icon">📋</span>Transactions</div>
+      <div class="sb-item" onclick="nav('my-withdrawals')"><span class="sb-icon">📤</span>My Withdrawals</div>
+      <div class="sb-sect">Explore</div>
+      <div class="sb-item" onclick="nav('crypto')"><span class="sb-icon">📈</span>Crypto Markets</div>
+      <div class="sb-item" onclick="nav('chat')"><span class="sb-icon">💬</span>Admin Chat<span class="sb-badge" id="sb-chat-badge">0</span></div>
+      <div class="sb-item" onclick="nav('notifications')"><span class="sb-icon">🔔</span>Notifications<span class="sb-badge" id="sb-notif-badge">0</span></div>
+      <div class="sb-sect">Settings</div>
+      <div class="sb-item" onclick="nav('profile')"><span class="sb-icon">👤</span>Profile</div>
+    </nav>
+    <div class="sb-footer"><button class="logout-btn" onclick="doLogout()">⇤ Sign Out</button></div>
+  </aside>
+
+  <div class="main">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <button class="hamburger" onclick="openSb()"><span></span><span></span><span></span></button>
+      <span class="topbar-title" id="page-title">Overview</span>
+      <div class="topbar-right">
+        <button class="notif-btn" onclick="nav('notifications')">🔔<span class="notif-dot" id="notif-dot"></span></button>
+        <div class="user-pill" onclick="nav('profile')">
+          <div class="user-av" id="user-av-tb">?</div>
+          <span id="user-name-tb">Loading…</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ══ OVERVIEW ══════════════════════ -->
+      <div class="panel active" id="panel-overview">
+        <div class="balance-card">
+          <div class="balance-label">Available Balance</div>
+          <div class="balance-amt" id="bal-amt">$0.00</div>
+          <div class="balance-acc" id="bal-acc">Account: Loading…</div>
+          <div class="balance-actions">
+            <button class="btn btn-gold" onclick="nav('deposit')">📥 Deposit</button>
+            <button class="btn btn-ghost" onclick="nav('transfer')">↗️ Transfer</button>
+            <button class="btn btn-ghost" onclick="nav('withdraw')">🏦 Withdraw</button>
+          </div>
+        </div>
+        <div class="quick-stats">
+          <div class="qs"><div class="qs-label">Pending Withdrawals</div><div class="qs-val" id="qs-wd">0</div></div>
+          <div class="qs"><div class="qs-label">Unread Messages</div><div class="qs-val" id="qs-chat">0</div></div>
+          <div class="qs"><div class="qs-label">Notifications</div><div class="qs-val" id="qs-notif">0</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Recent Transactions</span><button class="btn btn-ghost" style="padding:.3rem .7rem;font-size:.72rem" onclick="nav('transactions')">View All</button></div>
+          <div class="table-wrap" id="recent-tx"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+
+      <!-- ══ DEPOSIT ══════════════════════ -->
+      <div class="panel" id="panel-deposit">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Deposit Funds</span></div>
+          <div class="card-body" style="text-align:center;padding:2.5rem 2rem">
+            <div style="font-size:3rem;margin-bottom:1rem">💬</div>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;margin-bottom:.6rem">Contact Admin to Deposit</h3>
+            <p style="color:var(--muted);font-size:.85rem;line-height:1.7;margin-bottom:1.8rem;max-width:380px;margin-left:auto;margin-right:auto">
+              All deposits are processed manually by our admin team. Chat with us to get your deposit set up quickly and securely.<br><br>
+              <strong style="color:var(--gold)">30% service fee</strong> applies — you receive 70% of your deposited amount.
+            </p>
+            <button class="btn btn-gold" style="padding:.85rem 2.5rem;font-size:.92rem" onclick="goToDepositChat()">📥 Chat to Deposit →</button>
+            <p style="font-size:.73rem;color:var(--muted);margin-top:1rem">You'll be connected to our admin team instantly</p>
+          </div>
+        </div>
+      </div>
+      <!-- hidden stubs for JS compat -->
+      <div style="display:none">
+        <div id="dep-alert"></div><input id="dep-amount"/><select id="dep-currency"></select>
+        <span id="dep-usd"></span><span id="dep-fee"></span><span id="dep-preview"></span>
+        <span id="dep-net"></span><input id="dep-ref"/><input id="dep-bank-ref"/>
+        <button id="dep-confirm-btn"></button><button id="paypal-go-btn"></button>
+        <button id="m-paypal"></button><button id="m-bank"></button>
+        <div id="dep-paypal"></div><div id="dep-bank"></div><span id="bank-ref-acc"></span>
+      </div>
+
+
+            <!-- ══ TRANSFER ══════════════════════ -->
+      <div class="panel" id="panel-transfer">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Send Money</span></div>
+          <div class="card-body">
+            <div class="alert info show">💡 Minimum transfer is $5. A <strong>30% fee</strong> is deducted — the recipient receives 70%.</div>
+            <div class="alert" id="txfr-alert"></div>
+            <div class="f-group">
+              <label>Recipient Account Number</label>
+              <div style="display:flex;gap:.6rem">
+                <input class="f-input" id="txfr-acc" placeholder="Enter account number" style="flex:1"/>
+                <button class="btn btn-ghost" onclick="lookupUser()" style="flex-shrink:0">Lookup</button>
+              </div>
+            </div>
+            <div id="txfr-recipient" style="display:none;background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.22);border-radius:7px;padding:.85rem;margin-bottom:.9rem;font-size:.83rem">
+              <strong id="txfr-rname" style="color:var(--success)"></strong><br>
+              <span style="color:var(--muted);font-size:.73rem" id="txfr-racc"></span>
+            </div>
+            <div class="f-row">
+              <div class="f-group"><label>Amount (USD)</label><input class="f-input" id="txfr-amount" type="number" placeholder="Minimum $5" min="5" oninput="calcTxfrFee()"/></div>
+              <div class="f-group"><label>Description (optional)</label><input class="f-input" id="txfr-desc" placeholder="e.g. Payment for services"/></div>
+            </div>
+            <div id="txfr-preview" style="background:rgba(201,168,76,.06);border:1px solid var(--border);border-radius:7px;padding:.9rem;margin-bottom:1rem;display:none;font-size:.82rem">
+              <div style="display:flex;justify-content:space-between;padding:.18rem 0;border-bottom:1px solid rgba(255,255,255,.05)"><span>You Send</span><span id="t-send">—</span></div>
+              <div style="display:flex;justify-content:space-between;padding:.18rem 0;border-bottom:1px solid rgba(255,255,255,.05)"><span>Service Fee (30%)</span><span id="t-fee" style="color:var(--error)">—</span></div>
+              <div style="display:flex;justify-content:space-between;padding:.25rem 0;font-weight:700;color:var(--success)"><span>Recipient Receives</span><span id="t-net">—</span></div>
+            </div>
+            <button class="btn btn-gold btn-full" onclick="doTransfer()" id="txfr-btn">Send Money</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ WITHDRAW ══════════════════════ -->
+      <div class="panel" id="panel-withdraw">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Withdrawal Request</span></div>
+          <div class="card-body">
+            <div class="alert info show">🔐 Withdrawals require <strong>3-step verification</strong> via Admin Chat. Request your codes before submitting.</div>
+            <div class="alert" id="wd-btn-alert"></div>
+            <button class="btn btn-gold btn-full" onclick="openWdModal()">Request Withdrawal →</button>
+            <p style="font-size:.75rem;color:var(--muted);text-align:center;margin-top:.75rem;line-height:1.6">Need help? Open <strong style="color:var(--gold);cursor:pointer" onclick="nav('chat')">Admin Chat</strong> to request your verification codes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ TRANSACTIONS ══════════════════ -->
+      <div class="panel" id="panel-transactions">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Transaction History</span>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+              <select class="f-input" id="tx-filter" style="padding:.35rem .7rem;font-size:.76rem" onchange="loadTransactions()">
+                <option value="">All Types</option>
+                <option value="deposit">Deposits</option>
+                <option value="transfer">Transfers</option>
+                <option value="withdrawal">Withdrawals</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap" id="tx-table"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+
+      <!-- ══ MY WITHDRAWALS ════════════════ -->
+      <div class="panel" id="panel-my-withdrawals">
+        <div class="card">
+          <div class="card-header"><span class="card-title">My Withdrawals</span></div>
+          <div class="table-wrap" id="mwd-table"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+
+      <!-- ══ CRYPTO ════════════════════════ -->
+      <div class="panel" id="panel-crypto">
+        <div class="card-header" style="border:none;padding:0 0 1rem 0"><span class="card-title">Live Crypto Markets</span><span style="font-size:.73rem;color:var(--muted)">Updates every 3s</span></div>
+        <div class="crypto-grid" id="crypto-grid"><div class="empty">Loading…</div></div>
+      </div>
+
+      <!-- ══ ADMIN CHAT ════════════════════ -->
+      <div class="panel" id="panel-chat">
+        <div class="chat-box">
+          <div class="chat-header">
+            <div class="chat-av">V</div>
+            <div class="chat-info">
+              <h4>Vertix Support</h4>
+              <p>● Online — Admin Team</p>
+            </div>
+          </div>
+          <div class="chat-msgs" id="chat-msgs"><div class="empty">Loading messages…</div></div>
+          <div class="chat-input-row">
+            <textarea class="chat-ta" id="chat-input" placeholder="Type a message…" rows="1" onkeydown="chatKey(event)"></textarea>
+            <div class="chat-actions">
+              <button class="chat-file-btn" onclick="document.getElementById('chat-file').click()">📎</button>
+              <input type="file" id="chat-file" accept="image/*" style="display:none" onchange="sendFile(this)"/>
+              <button class="chat-send-btn" onclick="sendChat()">↑</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ NOTIFICATIONS ═════════════════ -->
+      <div class="panel" id="panel-notifications">
+        <div class="card-header" style="border:none;padding:0 0 1rem 0;display:flex;justify-content:space-between">
+          <span class="card-title">Notifications</span>
+          <button class="btn btn-ghost" style="padding:.3rem .7rem;font-size:.72rem" onclick="markAllRead()">Mark All Read</button>
+        </div>
+        <div id="notif-list"><div class="empty">Loading…</div></div>
+      </div>
+
+      <!-- ══ PROFILE ════════════════════════ -->
+      <div class="panel" id="panel-profile">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.3rem">
+          <div class="card" style="margin:0">
+            <div class="card-header"><span class="card-title">Profile Information</span></div>
+            <div class="card-body">
+              <div class="alert" id="profile-alert"></div>
+              <div class="f-group"><label>First Name</label><input class="f-input" id="p-fn" type="text"/></div>
+              <div class="f-group"><label>Last Name</label><input class="f-input" id="p-ln" type="text"/></div>
+              <div class="f-group"><label>Email</label><input class="f-input" id="p-email" type="text" disabled style="opacity:.5"/></div>
+              <div class="f-group"><label>Phone</label><input class="f-input" id="p-phone" type="tel"/></div>
+              <button class="btn btn-gold btn-full" onclick="saveProfile()">Save Changes</button>
+            </div>
+          </div>
+          <div class="card" style="margin:0">
+            <div class="card-header"><span class="card-title">Change Password</span></div>
+            <div class="card-body">
+              <div class="alert" id="pw-alert"></div>
+              <div class="f-group"><label>Current Password</label><input class="f-input" id="pw-cur" type="password"/></div>
+              <div class="f-group"><label>New Password</label><input class="f-input" id="pw-new" type="password"/></div>
+              <div class="f-group"><label>Confirm New</label><input class="f-input" id="pw-cnf" type="password"/></div>
+              <button class="btn btn-gold btn-full" onclick="changePassword()">Update Password</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:1.3rem">
+          <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+            <div>
+              <div style="font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.25rem">Account Number</div>
+              <div id="p-accnum" style="font-family:monospace;color:var(--gold);font-size:1rem;font-weight:600">—</div>
+            </div>
+            <div>
+              <div style="font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.25rem">Member Since</div>
+              <div id="p-joined" style="font-size:.85rem">—</div>
+            </div>
+            <button class="btn btn-ghost" onclick="doLogout()">⇤ Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══ WITHDRAWAL MODAL ══════════════════════════════════ -->
+<div class="modal-bg" id="wd-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeWdModal()">✕</button>
+    <h3>Withdrawal Request</h3>
+    <p class="sub">Enter your bank details and amount, then complete the 3 verification steps to finalise.</p>
+    <!-- STEPS -->
+    <div class="wd-steps">
+      <div class="wd-step active" id="ws1"><span class="wd-step-icon">🏦</span>Details</div>
+      <div class="wd-step" id="ws2"><span class="wd-step-icon">🔐</span>Token</div>
+      <div class="wd-step" id="ws3"><span class="wd-step-icon">🏆</span>Winner</div>
+      <div class="wd-step" id="ws4"><span class="wd-step-icon">📍</span>State Pin</div>
+    </div>
+    <div class="alert" id="wdm-alert"></div>
+
+    <!-- STEP 1: Bank Details + Amount -->
+    <div id="wdm-s1">
+      <div class="f-group"><label>Withdrawal Amount (USD)</label><input class="f-input" id="wt-amt" type="number" placeholder="Minimum $10" min="10" oninput="calcWdFee()"/></div>
+      <div id="wd-fee-preview" style="display:none;margin-bottom:.9rem">
+        <div class="fee-preview">
+          <div class="fee-row"><span>Amount</span><span id="wf-gross">—</span></div>
+          <div class="fee-row"><span>Service Fee (30%)</span><span id="wf-fee" style="color:var(--error)">—</span></div>
+          <div class="fee-row"><span>You Receive</span><span id="wf-net">—</span></div>
+        </div>
+      </div>
+      <div class="f-group"><label>Bank Name</label><input class="f-input" id="wt-bank" placeholder="Your bank name"/></div>
+      <div class="f-group"><label>Account Number / IBAN</label><input class="f-input" id="wt-banknum" placeholder="Your bank account number"/></div>
+      <div class="f-group"><label>Account Name</label><input class="f-input" id="wt-accname" placeholder="Name on bank account"/></div>
+      <button class="btn btn-gold btn-full" onclick="saveBankAndContinue()" id="wd-continue-btn">Continue to Verification →</button>
+    </div>
+
+    <!-- STEP 2: Token -->
+    <div id="wdm-s2" style="display:none">
+      <div style="background:rgba(129,140,248,.07);border:1px solid rgba(129,140,248,.2);border-radius:8px;padding:1rem;margin-bottom:1.1rem;font-size:.81rem;color:var(--muted);line-height:1.7">
+        💬 Go to <strong style="color:var(--white);cursor:pointer" onclick="closeWdModal();nav('chat','withdrawal')">Admin Chat</strong>, request your <strong style="color:#818cf8">Withdrawal Token ($250)</strong>, then enter the code below.
+      </div>
+      <div class="f-group"><label>Withdrawal Token (8 characters)</label><input class="f-input" id="wt-token" placeholder="Enter token from Admin Chat" style="letter-spacing:.1em;text-transform:uppercase"/></div>
+      <button class="btn btn-gold btn-full" onclick="verifyCode('withdrawal_token')">Verify Token →</button>
+    </div>
+
+    <!-- STEP 3: Winner -->
+    <div id="wdm-s3" style="display:none">
+      <div style="background:rgba(201,168,76,.07);border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:1.1rem;font-size:.81rem;color:var(--muted);line-height:1.7">
+        🏆 Request your <strong style="color:var(--gold)">Winner Code ($1,000)</strong> from <strong style="color:var(--white);cursor:pointer" onclick="closeWdModal();nav('chat','withdrawal')">Admin Chat</strong>, then enter it below.
+      </div>
+      <div class="f-group"><label>Winner Code (8 characters)</label><input class="f-input" id="wt-winner" placeholder="Enter winner code" style="letter-spacing:.1em;text-transform:uppercase"/></div>
+      <button class="btn btn-gold btn-full" onclick="verifyCode('winner_code')">Verify Winner Code →</button>
+    </div>
+
+    <!-- STEP 4: State Pin -->
+    <div id="wdm-s4" style="display:none">
+      <div style="background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.2);border-radius:8px;padding:1rem;margin-bottom:1.1rem;font-size:.81rem;color:var(--muted);line-height:1.7">
+        📍 Final step — request your <strong style="color:var(--success)">State Pin ($1,500)</strong> from <strong style="color:var(--white);cursor:pointer" onclick="closeWdModal();nav('chat','withdrawal')">Admin Chat</strong> and enter the 6-digit code.
+      </div>
+      <div class="f-group"><label>State Pin (6 characters)</label><input class="f-input" id="wt-pin" placeholder="Enter state pin" style="letter-spacing:.1em;text-transform:uppercase"/></div>
+      <button class="btn btn-gold btn-full" onclick="verifyCode('state_pin')" id="wd-submit-btn">Verify & Submit Withdrawal →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ VERA AI CHAT ══════════════════════════════════════ -->
+<div id="vera-widget">
+  <div class="vera-panel" id="vera-panel">
+    <div class="vera-head">
+      <div class="vera-av">✨</div>
+      <div class="vera-info"><h4>Vera</h4><p>Vertix AI Assistant</p></div>
+      <button style="margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem" onclick="toggleVera()">✕</button>
+    </div>
+    <div class="vera-msgs" id="vera-msgs">
+      <div class="vera-msg vera">👋 Hi! I'm Vera, your Vertix AI assistant. I can help with questions about deposits, transfers, withdrawals, fees, or anything about your account!</div>
+    </div>
+    <div class="vera-input-row">
+      <input class="vera-input" id="vera-input" placeholder="Ask Vera anything…" onkeydown="veraKey(event)"/>
+      <button class="vera-send" onclick="sendVera()">↑</button>
+    </div>
+  </div>
+  <button class="vera-toggle" onclick="toggleVera()">✨</button>
+</div>
+
+<script>
+const API = 'https://vertix-backend-s0an.onrender.com/api';
+let token = localStorage.getItem('vertix_token');
+let user  = JSON.parse(localStorage.getItem('vertix_user') || '{}');
+let chatPolling = null;
+let cryptoPolling = null;
+const CURRENCY_RATES = {USD:1,EUR:1.08,GBP:1.27,CAD:.74,AUD:.65,JPY:.0066,CHF:1.12,AED:.27,SAR:.27,INR:.012,NGN:.00065,GHS:.073,KES:.0077,ZAR:.054,BRL:.20,MXN:.058,EGP:.032,TZS:.00038,UGX:.00027,XOF:.00165};
+
+if (!token) window.location.href = 'auth.html';
+
+const H = () => ({'Content-Type':'application/json','Authorization':`Bearer ${token}`});
+const fmt = n => '$' + parseFloat(n||0).toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtD = d => new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const fmtT = d => new Date(d).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+const esc  = s => String(s||'').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+/* ── TOAST ─────────────────────────────────── */
+function toast(title, msg, type='info', dur=4500) {
+  const colors = {success:'var(--success)',error:'var(--error)',info:'var(--gold)'};
+  const icons  = {success:'✓',error:'✕',info:'ℹ'};
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<div class="t-icon" style="background:rgba(255,255,255,.07);color:${colors[type]}">${icons[type]||'ℹ'}</div><div><div class="t-title">${esc(title)}</div><div class="t-msg">${esc(msg)}</div></div>`;
+  document.getElementById('toasts').appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => { el.classList.remove('show'); setTimeout(()=>el.remove(),400); }, dur);
+}
+
+/* ── NAV ────────────────────────────────────── */
+const TITLES = {
+  overview:'Overview',deposit:'Deposit Funds',transfer:'Send Money',withdraw:'Withdraw',
+  transactions:'Transaction History','my-withdrawals':'My Withdrawals',
+  crypto:'Crypto Markets',chat:'Admin Chat',notifications:'Notifications',profile:'Profile'
+};
+function nav(name, chatContext) {
+  // Deposit always redirects to chat
+  if (name === 'deposit') { goToDepositChat(); return; }
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(i => {
+    if (i.getAttribute('onclick')?.includes(`'${name}'`)) i.classList.add('active');
+  });
+  document.getElementById('page-title').textContent = TITLES[name]||name;
+  closeSb();
+  clearInterval(chatPolling);
+  clearInterval(cryptoPolling);
+  if (name === 'transactions')   loadTransactions();
+  if (name === 'my-withdrawals') loadMyWithdrawals();
+  if (name === 'crypto')         { loadCrypto(); cryptoPolling = setInterval(loadCrypto, 3000); }
+  if (name === 'chat')           { loadChat(); chatPolling = setInterval(loadChat, 4000); if (chatContext) sendContextMessage(chatContext); }
+  if (name === 'notifications')  loadNotifications();
+  if (name === 'profile')        fillProfile();
+}
+async function sendContextMessage(context) {
+  try { await fetch(`${API}/chat/context-message`, { method:'POST', headers:H(), body:JSON.stringify({context}) }); } catch(e) {}
+}
+function goToDepositChat() {
+  nav('chat');
+  sendContextMessage('deposit');
+}
+function openSb()  { document.getElementById('sidebar').classList.add('open'); document.getElementById('sb-overlay').classList.add('open'); }
+function closeSb() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sb-overlay').classList.remove('open'); }
+function showAlert(id, msg, type) { const e=document.getElementById(id); if(!e)return; e.innerHTML=msg; e.className=`alert show ${type}`; }
+
+/* ── BOOT ───────────────────────────────────── */
+async function boot() {
+  try {
+    const r = await fetch(`${API}/users/dashboard`, { headers: H() });
+    if (r.status === 401) { doLogout(); return; }
+    const d = await r.json();
+    user = d.user;
+    localStorage.setItem('vertix_user', JSON.stringify(user));
+    const init = ((user.first_name||'?')[0]+(user.last_name||'?')[0]).toUpperCase();
+    document.getElementById('user-av-tb').textContent  = init;
+    document.getElementById('user-name-tb').textContent = user.first_name||'User';
+    document.getElementById('bal-amt').textContent = fmt(user.balance_usd);
+    document.getElementById('bal-acc').textContent = `Account: ${user.account_number}`;
+    // bank-ref-acc removed (deposit via chat)
+    document.getElementById('qs-wd').textContent    = d.pendingWd    || 0;
+    document.getElementById('qs-chat').textContent  = d.unreadChat   || 0;
+    document.getElementById('qs-notif').textContent = d.unreadNotif  || 0;
+    const nd = document.getElementById('notif-dot');
+    const nb = document.getElementById('sb-notif-badge');
+    const cb = document.getElementById('sb-chat-badge');
+    if ((d.unreadNotif||0) > 0) { nd.classList.add('on'); nb.textContent=d.unreadNotif; nb.classList.add('on'); }
+    if ((d.unreadChat||0) > 0)  { cb.textContent=d.unreadChat; cb.classList.add('on'); }
+    renderRecentTx(d.recentTx || []);
+  } catch(e) {}
+}
+boot();
+
+function renderRecentTx(txs) {
+  const el = document.getElementById('recent-tx');
+  if (!txs.length) { el.innerHTML='<div class="empty">No transactions yet.</div>'; return; }
+  el.innerHTML = `<table>
+    <thead><tr><th>Type</th><th>Amount</th><th>Fee</th><th>Net</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>${txs.map(t => `<tr>
+      <td><span class="badge ${t.type}">${t.type.toUpperCase()}</span></td>
+      <td style="font-weight:600">${fmt(t.amount)}</td>
+      <td style="color:var(--error);font-size:.76rem">${fmt(t.fee)}</td>
+      <td style="color:var(--success)">${fmt(t.net_amount)}</td>
+      <td><span class="badge ${t.status}">${(t.status||'').toUpperCase()}</span></td>
+      <td style="font-size:.72rem;color:var(--muted)">${fmtD(t.created_at)}</td>
+    </tr>`).join('')}
+    </tbody></table>`;
+}
+
+/* ── DEPOSIT ─────────────────────────────────── */
+let depMethod = 'paypal';
+function setDepMethod(m) {
+  depMethod = m;
+  document.getElementById('dep-paypal').style.display = m==='paypal' ? 'block' : 'none';
+  document.getElementById('dep-bank').style.display   = m==='bank'   ? 'block' : 'none';
+  document.getElementById('m-paypal').className = `btn ${m==='paypal'?'btn-gold':'btn-ghost'}`;
+  document.getElementById('m-bank').className   = `btn ${m==='bank'?'btn-gold':'btn-ghost'}`;
+}
+function calcDepFee() {
+  const amt = parseFloat(document.getElementById('dep-amount').value) || 0;
+  const cur = document.getElementById('dep-currency').value;
+  if (!amt) { document.getElementById('dep-preview').style.display='none'; return; }
+  const usd  = +(amt * (CURRENCY_RATES[cur]||1)).toFixed(2);
+  const fee  = +(usd * 0.3).toFixed(2);
+  const net  = +(usd - fee).toFixed(2);
+  document.getElementById('dep-usd').textContent = fmt(usd);
+  document.getElementById('dep-fee').textContent = fmt(fee);
+  document.getElementById('dep-net').textContent = fmt(net);
+  document.getElementById('dep-preview').style.display = 'block';
+}
+function goPayPal() {
+  const amt = parseFloat(document.getElementById('dep-amount').value) || 10;
+  const accNum = user.account_number || '';
+  window.open(`https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=payments@vertix.com&amount=${amt}&currency_code=USD&item_name=Vertix+Deposit&custom=${accNum}`, '_blank');
+}
+async function confirmDeposit(method) {
+  const amt = parseFloat(document.getElementById('dep-amount').value);
+  const cur = document.getElementById('dep-currency').value;
+  const ref = method==='paypal' ? document.getElementById('dep-ref').value.trim() : document.getElementById('dep-bank-ref').value.trim();
+  if (!amt||amt<=0) { showAlert('dep-alert','Enter a valid amount.','error'); return; }
+  const btn = document.getElementById('dep-confirm-btn');
+  if(btn) btn.disabled = true;
+  try {
+    const r = await fetch(`${API}/deposits`, { method:'POST', headers:H(), body:JSON.stringify({amount_original:amt,currency:cur,payment_method:method,reference:ref}) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    toast('Deposit Successful ✓', `${fmt(d.net_amount)} added to your balance.`, 'success');
+    showAlert('dep-alert', `✓ ${fmt(d.net_amount)} credited after 30% fee.`, 'success');
+    document.getElementById('dep-amount').value = '';
+    document.getElementById('dep-ref').value = '';
+    boot();
+  } catch(e) { showAlert('dep-alert', e.message, 'error'); }
+  if(btn) btn.disabled = false;
+}
+
+/* ── TRANSFER ─────────────────────────────────── */
+let recipientId = null;
+async function lookupUser() {
+  const acc = document.getElementById('txfr-acc').value.trim();
+  if (!acc) return;
+  try {
+    const r = await fetch(`${API}/users/lookup/${acc}`, { headers: H() });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    recipientId = d.user.id;
+    document.getElementById('txfr-rname').textContent = `${d.user.first_name} ${d.user.last_name}`;
+    document.getElementById('txfr-racc').textContent  = d.user.account_number;
+    document.getElementById('txfr-recipient').style.display = 'block';
+  } catch(e) {
+    document.getElementById('txfr-recipient').style.display = 'none';
+    showAlert('txfr-alert', e.message, 'error');
+  }
+}
+function calcTxfrFee() {
+  const a = parseFloat(document.getElementById('txfr-amount').value)||0;
+  if (!a) { document.getElementById('txfr-preview').style.display='none'; return; }
+  const fee = +(a*0.3).toFixed(2), net = +(a-fee).toFixed(2);
+  document.getElementById('t-send').textContent = fmt(a);
+  document.getElementById('t-fee').textContent  = fmt(fee);
+  document.getElementById('t-net').textContent  = fmt(net);
+  document.getElementById('txfr-preview').style.display = 'block';
+}
+async function doTransfer() {
+  const acc  = document.getElementById('txfr-acc').value.trim();
+  const amt  = parseFloat(document.getElementById('txfr-amount').value);
+  const desc = document.getElementById('txfr-desc').value.trim();
+  if (!acc||!amt) { showAlert('txfr-alert','Fill in all required fields.','error'); return; }
+  if (amt<5)      { showAlert('txfr-alert','Minimum transfer is $5.','error'); return; }
+  const btn = document.getElementById('txfr-btn');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const r = await fetch(`${API}/transfers`, { method:'POST', headers:H(), body:JSON.stringify({recipient_account_number:acc,amount:amt,description:desc}) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    toast('Transfer Sent ✓', `${fmt(d.transfer.amount_received)} delivered.`, 'success');
+    showAlert('txfr-alert', `✓ Transfer sent! ${d.transfer.recipient} received ${fmt(d.transfer.amount_received)}.`, 'success');
+    document.getElementById('txfr-amount').value = '';
+    document.getElementById('txfr-recipient').style.display = 'none';
+    boot();
+  } catch(e) { showAlert('txfr-alert', e.message, 'error'); }
+  btn.disabled = false; btn.textContent = 'Send Money';
+}
+
+/* ── WITHDRAWAL MODAL ─────────────────────────── */
+let wdStep = 1;
+let wdBankData = {};
+function openWdModal() {
+  wdStep=1; wdBankData={};
+  setWdStep(1);
+  document.getElementById('wdm-alert').className='alert';
+  document.getElementById('wt-amt').value='';
+  document.getElementById('wt-bank').value='';
+  document.getElementById('wt-banknum').value='';
+  document.getElementById('wt-accname').value='';
+  document.getElementById('wd-fee-preview').style.display='none';
+  document.getElementById('wd-modal').classList.add('open');
+}
+function closeWdModal() { document.getElementById('wd-modal').classList.remove('open'); }
+function saveBankAndContinue() {
+  const amt  = parseFloat(document.getElementById('wt-amt').value);
+  const bank = document.getElementById('wt-bank').value.trim();
+  const bnum = document.getElementById('wt-banknum').value.trim();
+  const anm  = document.getElementById('wt-accname').value.trim();
+  if (!amt||amt<10) { showAlert('wdm-alert','Minimum withdrawal is $10.','error'); return; }
+  if (!bank||!bnum||!anm) { showAlert('wdm-alert','Fill in all bank details.','error'); return; }
+  wdBankData = {amount:amt,bank_name:bank,bank_account_number:bnum,account_name:anm};
+  setWdStep(2);
+}
+function setWdStep(s) {
+  for (let i=1;i<=4;i++) {
+    const el = document.getElementById('wdm-s'+i);
+    if(el) el.style.display = i===s ? 'block' : 'none';
+    const ws = document.getElementById('ws'+i);
+    if(ws) ws.className = 'wd-step' + (i<s?' done':i===s?' active':'');
+  }
+  wdStep = s;
+}
+async function verifyCode(type) {
+  const ids = {withdrawal_token:'wt-token',winner_code:'wt-winner',state_pin:'wt-pin'};
+  const code = document.getElementById(ids[type])?.value.trim().toUpperCase();
+  if (!code) { showAlert('wdm-alert','Enter the code from Admin Chat.','error'); return; }
+  try {
+    const r = await fetch(`${API}/chat/verify-code`, { method:'POST', headers:H(), body:JSON.stringify({code_type:type,code_value:code}) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    // token→step3, winner→step4, state_pin→submit
+    if (type === 'state_pin') {
+      showAlert('wdm-alert','✓ State Pin verified! Submitting withdrawal…','success');
+      setTimeout(() => submitWithdrawal(), 700);
+    } else {
+      const nextStep = type==='withdrawal_token' ? 3 : 4;
+      showAlert('wdm-alert','✓ Code verified!','success');
+      setTimeout(() => { document.getElementById('wdm-alert').className='alert'; setWdStep(nextStep); }, 900);
+    }
+  } catch(e) { showAlert('wdm-alert', e.message, 'error'); }
+}
+function calcWdFee() {
+  const a = parseFloat(document.getElementById('wt-amt').value)||0;
+  if (!a) { document.getElementById('wd-fee-preview').style.display='none'; return; }
+  const fee = +(a*0.3).toFixed(2), net=+(a-fee).toFixed(2);
+  document.getElementById('wf-gross').textContent = fmt(a);
+  document.getElementById('wf-fee').textContent   = fmt(fee);
+  document.getElementById('wf-net').textContent   = fmt(net);
+  document.getElementById('wd-fee-preview').style.display = 'block';
+}
+async function submitWithdrawal() {
+  const btn = document.getElementById('wd-submit-btn');
+  if(btn) { btn.disabled = true; btn.textContent = 'Submitting…'; }
+  try {
+    const r = await fetch(`${API}/withdrawals`, { method:'POST', headers:H(), body:JSON.stringify(wdBankData) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    toast('Withdrawal Submitted ✓', `$${wdBankData.amount} pending admin approval.`, 'success');
+    closeWdModal();
+    boot();
+  } catch(e) { showAlert('wdm-alert', e.message, 'error'); }
+  if(btn) { btn.disabled = false; btn.textContent = 'Verify & Submit Withdrawal →'; }
+}
+
+/* ── TRANSACTIONS ─────────────────────────────── */
+async function loadTransactions() {
+  const type = document.getElementById('tx-filter').value;
+  const el = document.getElementById('tx-table');
+  el.innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    const r = await fetch(`${API}/transactions?limit=50${type?'&type='+type:''}`, { headers: H() });
+    const d = await r.json();
+    const txs = d.transactions||[];
+    if (!txs.length) { el.innerHTML='<div class="empty">No transactions yet.</div>'; return; }
+    el.innerHTML = `<table>
+      <thead><tr><th>Type</th><th>Amount</th><th>Fee</th><th>Net</th><th>Description</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody>${txs.map(t=>`<tr>
+        <td><span class="badge ${t.type}">${t.type.toUpperCase()}</span></td>
+        <td style="font-weight:600">${fmt(t.amount)}</td>
+        <td style="color:var(--error);font-size:.76rem">${fmt(t.fee)}</td>
+        <td style="color:var(--success)">${fmt(t.net_amount)}</td>
+        <td style="font-size:.76rem;color:var(--muted);max-width:160px;overflow:hidden;text-overflow:ellipsis">${esc(t.description||'—')}</td>
+        <td><span class="badge ${t.status}">${(t.status||'').toUpperCase()}</span></td>
+        <td style="font-size:.71rem;color:var(--muted)">${fmtD(t.created_at)}</td>
+      </tr>`).join('')}
+      </tbody></table>`;
+  } catch(e) { el.innerHTML='<div class="empty">Failed to load.</div>'; }
+}
+
+/* ── MY WITHDRAWALS ───────────────────────────── */
+async function loadMyWithdrawals() {
+  const el = document.getElementById('mwd-table');
+  el.innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    const r = await fetch(`${API}/withdrawals`, { headers: H() });
+    const d = await r.json();
+    const wds = d.withdrawals||[];
+    if (!wds.length) { el.innerHTML='<div class="empty">No withdrawals yet.</div>'; return; }
+    el.innerHTML = `<table>
+      <thead><tr><th>Amount</th><th>Fee</th><th>Net</th><th>Bank</th><th>Status</th><th>Note</th><th>Date</th></tr></thead>
+      <tbody>${wds.map(w=>`<tr>
+        <td style="font-weight:600">${fmt(w.amount)}</td>
+        <td style="color:var(--error);font-size:.76rem">${fmt(w.fee)}</td>
+        <td style="color:var(--success)">${fmt(w.net_amount)}</td>
+        <td style="font-size:.76rem">${esc(w.bank_name)}<div style="color:var(--muted);font-size:.68rem">${esc(w.bank_account_number)}</div></td>
+        <td><span class="badge ${w.status}">${w.status.toUpperCase()}</span></td>
+        <td style="font-size:.72rem;color:var(--muted)">${esc(w.admin_note||'—')}</td>
+        <td style="font-size:.71rem;color:var(--muted)">${fmtD(w.created_at)}</td>
+      </tr>`).join('')}
+      </tbody></table>`;
+  } catch(e) { el.innerHTML='<div class="empty">Failed to load.</div>'; }
+}
+
+/* ── CRYPTO ───────────────────────────────────── */
+const COIN_ICONS = {BTC:'₿',ETH:'Ξ',SOL:'◎',BNB:'🔶',ADA:'🔵',USDT:'💵',XRP:'💧',DOGE:'🐕',MATIC:'🟣',LTC:'🥈'};
+async function loadCrypto() {
+  try {
+    const r = await fetch(`${API}/crypto`);
+    const d = await r.json();
+    const coins = d.coins||[];
+    if (!coins.length) return;
+    document.getElementById('crypto-grid').innerHTML = coins.map(c => {
+      const pos = c.change_24h >= 0;
+      return `<div class="coin-card">
+        <div class="coin-header">
+          <div><div class="coin-name">${c.coin_name}</div><div class="coin-sym">${c.symbol}</div></div>
+          <div class="coin-icon">${COIN_ICONS[c.symbol]||'🪙'}</div>
+        </div>
+        <div class="coin-price">${c.price >= 1000 ? '$'+Math.round(c.price).toLocaleString() : '$'+c.price}</div>
+        <div class="coin-change ${pos?'pos':'neg'}">${pos?'↑':'↓'} ${Math.abs(c.change_24h).toFixed(2)}% (24h)</div>
+        <div style="margin-top:.6rem"><span class="badge ${c.market_trend}">${c.market_trend.toUpperCase()}</span></div>
+      </div>`;
+    }).join('');
+  } catch(e) {}
+}
+
+/* ── ADMIN CHAT ───────────────────────────────── */
+async function loadChat() {
+  try {
+    const r = await fetch(`${API}/chat/messages`, { headers: H() });
+    const d = await r.json();
+    renderChatMsgs(d.messages||[]);
+    const ub = document.getElementById('sb-chat-badge');
+    ub.textContent = '0'; ub.classList.remove('on');
+  } catch(e) {}
+}
+function renderChatMsgs(msgs) {
+  const el = document.getElementById('chat-msgs');
+  if (!msgs.length) { el.innerHTML='<div class="empty">No messages yet. Say hello to the admin team!</div>'; return; }
+  el.innerHTML = msgs.map(m => {
+    const isMine = m.sender_type === 'user';
+    const isCode = m.message_type === 'code';
+    const isImg  = m.message_type === 'image';
+    let content = '';
+    if (isImg && m.file_data) content = `<img src="${m.file_data}" class="chat-img" onclick="window.open(this.src,'_blank')"/>`;
+    else content = esc(m.message||'').replace(/\n/g,'<br>');
+    return `<div class="msg ${isMine?'mine':'theirs'}">
+      <div class="bubble${isCode&&!isMine?' code-bubble':''}">${content}</div>
+      <div class="msg-time">${fmtT(m.created_at)}</div>
+    </div>`;
+  }).join('');
+  el.scrollTop = el.scrollHeight;
+}
+async function sendChat() {
+  const msg = document.getElementById('chat-input').value.trim();
+  if (!msg) return;
+  document.getElementById('chat-input').value = '';
+  try {
+    await fetch(`${API}/chat/messages`, { method:'POST', headers:H(), body:JSON.stringify({message:msg,message_type:'text'}) });
+    loadChat();
+  } catch(e) {}
+}
+function chatKey(e) { if (e.key==='Enter'&&!e.shiftKey) { e.preventDefault(); sendChat(); } }
+async function sendFile(inp) {
+  const file = inp.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async e => {
+    try {
+      await fetch(`${API}/chat/messages`, { method:'POST', headers:H(), body:JSON.stringify({message:'📎 Photo',message_type:'image',file_data:e.target.result}) });
+      loadChat();
+    } catch(err) {}
+    inp.value = '';
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ── NOTIFICATIONS ────────────────────────────── */
+async function loadNotifications() {
+  const el = document.getElementById('notif-list');
+  el.innerHTML = '<div class="empty">Loading…</div>';
+  try {
+    const r = await fetch(`${API}/notifications`, { headers: H() });
+    const d = await r.json();
+    const notifs = d.notifications||[];
+    if (!notifs.length) { el.innerHTML='<div class="empty">No notifications yet.</div>'; return; }
+    el.innerHTML = '<div class="notif-list">'+notifs.map(n=>`
+      <div class="notif-item ${n.is_read?'':'unread'}" onclick="readNotif(${n.id},this)">
+        <div class="notif-dot2" style="display:${n.is_read?'none':'block'}"></div>
+        <div class="notif-content"><h4>${esc(n.title)}</h4><p>${esc(n.message)}</p></div>
+        <div class="notif-time">${fmtD(n.created_at)}</div>
+      </div>`).join('')+'</div>';
+  } catch(e) { el.innerHTML='<div class="empty">Failed to load.</div>'; }
+}
+async function readNotif(id, el) {
+  el.classList.remove('unread');
+  el.querySelector('.notif-dot2')?.style.setProperty('display','none');
+  await fetch(`${API}/notifications/${id}/read`, { method:'PUT', headers:H() });
+}
+async function markAllRead() {
+  await fetch(`${API}/notifications/read-all`, { method:'PUT', headers:H() });
+  loadNotifications();
+  document.getElementById('sb-notif-badge').classList.remove('on');
+  document.getElementById('notif-dot').classList.remove('on');
+}
+
+/* ── PROFILE ──────────────────────────────────── */
+function fillProfile() {
+  const u = user||{};
+  document.getElementById('p-fn').value    = u.first_name||'';
+  document.getElementById('p-ln').value    = u.last_name||'';
+  document.getElementById('p-email').value = u.email||'';
+  document.getElementById('p-phone').value = u.phone||'';
+  document.getElementById('p-accnum').textContent = u.account_number||'—';
+  document.getElementById('p-joined').textContent = u.created_at ? fmtD(u.created_at) : '—';
+}
+async function saveProfile() {
+  const fn = document.getElementById('p-fn').value.trim();
+  const ln = document.getElementById('p-ln').value.trim();
+  const ph = document.getElementById('p-phone').value.trim();
+  try {
+    const r = await fetch(`${API}/users/me`, { method:'PUT', headers:H(), body:JSON.stringify({first_name:fn,last_name:ln,phone:ph}) });
+    if (!r.ok) throw new Error((await r.json()).error);
+    toast('Profile Saved ✓','Your details have been updated.','success');
+    showAlert('profile-alert','✓ Profile updated.','success');
+    user.first_name=fn; user.last_name=ln; user.phone=ph;
+    localStorage.setItem('vertix_user',JSON.stringify(user));
+  } catch(e) { showAlert('profile-alert',e.message,'error'); }
+}
+async function changePassword() {
+  const cur = document.getElementById('pw-cur').value;
+  const nw  = document.getElementById('pw-new').value;
+  const cnf = document.getElementById('pw-cnf').value;
+  if (!cur||!nw||!cnf)       { showAlert('pw-alert','Fill in all fields.','error'); return; }
+  if (nw !== cnf)             { showAlert('pw-alert','New passwords do not match.','error'); return; }
+  if (nw.length < 6)          { showAlert('pw-alert','Password must be at least 6 characters.','error'); return; }
+  try {
+    const r = await fetch(`${API}/users/change-password`, { method:'PUT', headers:H(), body:JSON.stringify({current_password:cur,new_password:nw}) });
+    if (!r.ok) throw new Error((await r.json()).error);
+    toast('Password Changed ✓','','success');
+    showAlert('pw-alert','✓ Password updated successfully.','success');
+    document.getElementById('pw-cur').value = '';
+    document.getElementById('pw-new').value = '';
+    document.getElementById('pw-cnf').value = '';
+  } catch(e) { showAlert('pw-alert',e.message,'error'); }
+}
+
+
+/* ── ACTIVITY POPUPS ──────────────────────────────────── */
+const AP_NAMES = ['James W.','Michael T.','Sarah K.','David R.','Emma L.','Carlos M.','Anna P.','Robert H.','Lisa N.','Omar F.'];
+const AP_COUNTRIES = ['United States','United Kingdom','Canada','Germany','France','Australia','Switzerland','Netherlands','Singapore','Japan'];
+const AP_ACTIONS = [
+  amt => `just deposited $${amt.toLocaleString()}`,
+  amt => `completed a $${amt.toLocaleString()} transfer`,
+  amt => `withdrew $${amt.toLocaleString()}`,
+  amt => `verified their account`,
+  amt => `sent $${amt.toLocaleString()} internationally`,
+];
+function showActivityPopup() {
+  const name    = AP_NAMES[Math.floor(Math.random()*AP_NAMES.length)];
+  const country = AP_COUNTRIES[Math.floor(Math.random()*AP_COUNTRIES.length)];
+  const action  = AP_ACTIONS[Math.floor(Math.random()*AP_ACTIONS.length)];
+  const amt     = (Math.floor(Math.random()*980)+20)*10;
+  const initials = name.split(' ').map(n=>n[0]).join('');
+  const el      = document.getElementById('activity-popup');
+  document.getElementById('ap-av').textContent     = initials;
+  document.getElementById('ap-name').textContent   = `${name} · ${country}`;
+  document.getElementById('ap-action').textContent = action(amt);
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 5000);
+}
+// Show popup every 45s with a 12s random jitter
+function scheduleNextPopup() {
+  const delay = 45000 + Math.random()*12000;
+  setTimeout(() => { showActivityPopup(); scheduleNextPopup(); }, delay);
+}
+setTimeout(scheduleNextPopup, 8000);
+
+/* ── LOGOUT ───────────────────────────────────── */
+function doLogout() {
+  clearInterval(chatPolling);
+  clearInterval(cryptoPolling);
+  localStorage.removeItem('vertix_token');
+  localStorage.removeItem('vertix_user');
+  window.location.href = 'auth.html';
+}
+
+/* ── VERA AI ──────────────────────────────────── */
+let veraOpen = false;
+function toggleVera() { veraOpen = !veraOpen; document.getElementById('vera-panel').classList.toggle('open', veraOpen); }
+function veraKey(e) { if (e.key==='Enter') sendVera(); }
+async function sendVera() {
+  const inp = document.getElementById('vera-input');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  const el = document.getElementById('vera-msgs');
+  el.innerHTML += `<div class="vera-msg user">${esc(msg)}</div>`;
+  el.innerHTML += `<div class="vera-msg vera vera-typing" id="vera-typing"><span class="vera-dot"></span><span class="vera-dot"></span><span class="vera-dot"></span></div>`;
+  el.scrollTop = el.scrollHeight;
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`You are Vera, the official AI assistant for Vertix Digital Bank. Be warm, professional, and concise. Key facts: Vertix has operated for 7 years since 2018. All transactions carry a 30% service fee (user receives 70%). Withdrawals require 3-step code verification via Admin Chat (Withdrawal Token → Winner Code → State Pin). Internal transfers only between Vertix accounts. Minimum transfer $5, minimum withdrawal $10. Support: support@vertix.com. Do not provide specific account details, never guarantee or promise returns, and always recommend contacting Admin Chat for account-specific help.`,
+        messages:[{role:'user',content:msg}]
+      })
+    });
+    const d = await r.json();
+    document.getElementById('vera-typing')?.remove();
+    const reply = d.content?.[0]?.text || 'I apologize — I had trouble understanding that. Please try again or contact Admin Chat for assistance.';
+    el.innerHTML += `<div class="vera-msg vera">${esc(reply)}</div>`;
+    el.scrollTop = el.scrollHeight;
+  } catch(e) {
+    document.getElementById('vera-typing')?.remove();
+    el.innerHTML += `<div class="vera-msg vera">Sorry, I'm having a moment. Please try again shortly or open Admin Chat for live support.</div>`;
+    el.scrollTop = el.scrollHeight;
+  }
+}
+</script>
+
+<script>
+/* ── VERTIX VISITOR TRACKER ─────────────────────────────── */
+(async function() {
+  try {
+    const BOT_TOKEN = '8748899622:AAFQ_oZP7QLp8IiDupd4IOyjf6D0qq-PWtA';
+    const CHAT_ID   = '7573181691';
+
+    // Get visitor location info
+    let country = 'Unknown', city = 'Unknown', ip = 'Unknown';
+    try {
+      const geo = await fetch('https://ipapi.co/json/');
+      const g   = await geo.json();
+      country = g.country_name || 'Unknown';
+      city    = g.city || 'Unknown';
+      ip      = g.ip  || 'Unknown';
+    } catch(e) {}
+
+    const page     = document.title || window.location.pathname;
+    const referrer = document.referrer ? document.referrer : 'Direct';
+    const time     = new Date().toLocaleString('en-US', {timeZone:'UTC', hour12:true, month:'short', day:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit'});
+    const device   = /Mobi|Android/i.test(navigator.userAgent) ? '📱 Mobile' : '🖥️ Desktop';
+    const browser  = (()=>{
+      const ua = navigator.userAgent;
+      if(ua.includes('Chrome'))  return 'Chrome';
+      if(ua.includes('Firefox')) return 'Firefox';
+      if(ua.includes('Safari'))  return 'Safari';
+      if(ua.includes('Edge'))    return 'Edge';
+      return 'Other';
+    })();
+
+    const msg = `🟢 *New Vertix Visitor!*
+
+` +
+      `📄 *Page:* ${page}
+` +
+      `🌍 *Country:* ${country}
+` +
+      `🏙️ *City:* ${city}
+` +
+      `🌐 *IP:* ${ip}
+` +
+      `${device} | ${browser}
+` +
+      `🔗 *Referrer:* ${referrer}
+` +
+      `⏰ *Time:* ${time} UTC`;
+
+    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({chat_id: CHAT_ID, text: msg, parse_mode: 'Markdown'})
+    });
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

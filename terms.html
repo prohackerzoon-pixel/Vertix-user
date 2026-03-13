@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Terms & Conditions — Vertix Bank</title>
+ <link
+      rel="icon"
+      type="image/x-icon"
+      href="/Screenshot 2026-03-13 034737.jpg"
+    />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0a0e1a;--navy2:#0e1628;--navy3:#141d35;
+  --gold:#c9a84c;--gold2:#e8c96a;
+  --white:#f0eee8;--muted:#7a7f98;
+  --border:rgba(201,168,76,.18);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);-webkit-font-smoothing:antialiased;line-height:1.7;}
+a{color:var(--gold);text-decoration:none;}
+a:hover{text-decoration:underline;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.2;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,14,26,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06);padding:.9rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--gold);}
+.nav-logo span{color:var(--white);}
+.nav-links{display:flex;gap:1.5rem;align-items:center;}
+.nav-links a{color:var(--muted);font-size:.85rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--white);text-decoration:none;}
+.btn-outline{padding:.45rem 1.2rem;border:1px solid var(--border);border-radius:4px;color:var(--gold)!important;font-size:.8rem!important;font-weight:600!important;transition:all .2s!important;}
+.btn-outline:hover{background:rgba(201,168,76,.1)!important;}
+
+/* HERO */
+.hero{text-align:center;padding:4rem 2rem 3rem;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.06) 0%,transparent 65%);}
+.hero-tag{display:inline-block;padding:.3rem .9rem;background:rgba(201,168,76,.1);border:1px solid var(--border);border-radius:20px;font-size:.7rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.2rem;}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:.8rem;}
+.hero p{color:var(--muted);font-size:.9rem;max-width:520px;margin:0 auto;}
+.hero-meta{display:flex;justify-content:center;gap:2rem;margin-top:1.5rem;flex-wrap:wrap;}
+.hero-meta span{font-size:.74rem;color:var(--muted);}
+.hero-meta strong{color:var(--gold);}
+
+/* CONTENT */
+.container{max-width:860px;margin:0 auto;padding:0 2rem 5rem;}
+.toc{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:1.8rem;margin-bottom:2.5rem;}
+.toc h3{font-size:1rem;color:var(--gold);margin-bottom:.9rem;}
+.toc ol{padding-left:1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.3rem .5rem;}
+.toc li{font-size:.8rem;color:var(--muted);}
+.toc li a{color:var(--muted);transition:color .2s;}
+.toc li a:hover{color:var(--gold);text-decoration:none;}
+
+section{margin-bottom:2.8rem;}
+section h2{font-size:1.5rem;color:var(--gold);margin-bottom:1rem;padding-bottom:.4rem;border-bottom:1px solid rgba(255,255,255,.06);}
+section h3{font-size:1.1rem;margin-bottom:.65rem;margin-top:1.4rem;color:var(--white);}
+section p{color:rgba(240,238,232,.78);font-size:.88rem;margin-bottom:.9rem;}
+section ul,section ol{padding-left:1.4rem;margin-bottom:.9rem;}
+section li{font-size:.88rem;color:rgba(240,238,232,.75);margin-bottom:.35rem;}
+.highlight{background:rgba(201,168,76,.07);border:1px solid var(--border);border-radius:6px;padding:1rem 1.2rem;margin-bottom:1rem;}
+.highlight p{margin:0;font-size:.85rem;color:var(--gold);}
+
+/* FEE TABLE */
+.fee-table{width:100%;border-collapse:collapse;margin-top:.75rem;font-size:.82rem;}
+.fee-table th{text-align:left;padding:.6rem .9rem;font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);}
+.fee-table td{padding:.7rem .9rem;border-bottom:1px solid rgba(255,255,255,.04);color:rgba(240,238,232,.8);}
+.fee-table tr:last-child td{border:none;}
+.fee-table tr:hover td{background:rgba(255,255,255,.02);}
+.gold{color:var(--gold);font-weight:700;}
+
+/* FOOTER */
+footer{background:var(--navy2);border-top:1px solid rgba(255,255,255,.06);padding:2rem;text-align:center;color:var(--muted);font-size:.76rem;}
+footer .f-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);margin-bottom:.5rem;}
+footer .f-logo span{color:var(--white);}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .toc ol{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Vert<span>ix</span></div>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="auth.html" class="btn-outline">Sign In</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Legal Document</div>
+  <h1>Terms &amp; Conditions</h1>
+  <p>Please read these terms carefully before using Vertix Digital Banking services. By registering, you agree to all conditions outlined herein.</p>
+  <div class="hero-meta">
+    <span><strong>Effective Date:</strong> January 1, 2018</span>
+    <span><strong>Last Updated:</strong> March 2026</span>
+    <span><strong>Version:</strong> 7.4</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <h3>📋 Table of Contents</h3>
+    <ol>
+      <li><a href="#s1">Acceptance of Terms</a></li>
+      <li><a href="#s2">Eligibility &amp; Registration</a></li>
+      <li><a href="#s3">Account Security</a></li>
+      <li><a href="#s4">Services Offered</a></li>
+      <li><a href="#s5">Fees &amp; Charges</a></li>
+      <li><a href="#s6">Deposits</a></li>
+      <li><a href="#s7">Internal Transfers</a></li>
+      <li><a href="#s8">Withdrawal Policy</a></li>
+      <li><a href="#s9">Withdrawal Verification</a></li>
+      <li><a href="#s10">Prohibited Activities</a></li>
+      <li><a href="#s11">Account Suspension</a></li>
+      <li><a href="#s12">Liability Disclaimer</a></li>
+      <li><a href="#s13">Privacy Policy</a></li>
+      <li><a href="#s14">Governing Law</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <section id="s1">
+    <h2>1. Acceptance of Terms</h2>
+    <p>By creating an account on the Vertix Digital Banking platform ("Platform"), accessing our services through any device, or clicking "I agree" during the registration process, you ("User") expressly acknowledge that you have read, understood, and agree to be legally bound by these Terms and Conditions ("Terms"), our Privacy Policy, and all applicable laws and regulations.</p>
+    <p>If you do not agree to any part of these Terms, you must not register or continue to use the Platform. Vertix reserves the right to update these Terms at any time. Continued use of the Platform after changes constitutes acceptance of the updated Terms.</p>
+    <div class="highlight"><p>⚠️ These Terms constitute a legally binding agreement. You are advised to keep a copy for your records.</p></div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <h2>2. Eligibility &amp; Registration</h2>
+    <p>To register and use the Vertix Platform, you must:</p>
+    <ul>
+      <li>Be at least 18 years of age or the legal age of majority in your jurisdiction</li>
+      <li>Provide accurate, complete, and current personal information during registration</li>
+      <li>Not be prohibited from using financial services under applicable law</li>
+      <li>Have a valid, working email address for account communication</li>
+      <li>Maintain only one personal account — duplicate accounts are strictly prohibited</li>
+    </ul>
+    <p>Vertix reserves the right to decline registration or terminate existing accounts at its sole discretion, including without limitation where account activity appears suspicious, fraudulent, or in violation of these Terms.</p>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <h2>3. Account Security</h2>
+    <p>You are solely responsible for maintaining the confidentiality of your login credentials, including your username and password. You agree to:</p>
+    <ul>
+      <li>Never share your login credentials with any third party</li>
+      <li>Use a strong, unique password and update it regularly</li>
+      <li>Log out of your account after each session, especially on shared devices</li>
+      <li>Immediately notify Vertix at <strong>support@vertix.com</strong> of any unauthorized access</li>
+    </ul>
+    <p>Vertix will never ask for your password via email, chat, or phone call. Any such request should be treated as fraudulent and reported immediately. Vertix is not liable for any loss resulting from unauthorized account access caused by your failure to maintain security.</p>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <h2>4. Services Offered</h2>
+    <p>Vertix provides the following core digital banking services:</p>
+    <ul>
+      <li><strong>Multi-Currency Deposits</strong> — Fund your account in 20 supported currencies via PayPal or bank transfer</li>
+      <li><strong>Internal Transfers</strong> — Send funds to other registered Vertix account holders instantly</li>
+      <li><strong>Withdrawal Requests</strong> — Request withdrawal of funds to your external bank account</li>
+      <li><strong>Crypto Market View</strong> — Real-time pricing for BTC, ETH, SOL, BNB, and ADA</li>
+      <li><strong>Transaction History</strong> — Full ledger of all account activity</li>
+      <li><strong>Live Support Chat</strong> — Direct secure messaging with the Vertix admin team</li>
+    </ul>
+    <p>All transfers are <strong>internal only</strong> — funds can only be sent to other verified Vertix account holders identified by their VTX account number.</p>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <h2>5. Fees &amp; Charges</h2>
+    <p>Vertix applies a <strong class="gold">30% service fee</strong> to all processed transactions. This fee covers platform maintenance, compliance, security infrastructure, customer support, and operational costs. By using our services, you acknowledge and accept this fee structure.</p>
+    <div class="highlight">
+      <p>📌 Example: If you deposit $1,000 USD, a fee of $300 (30%) is deducted. Your credited balance will be $700.</p>
+    </div>
+    <table class="fee-table">
+      <thead><tr><th>Transaction Type</th><th>Gross Amount</th><th>Fee (30%)</th><th>Net Amount Credited</th></tr></thead>
+      <tbody>
+        <tr><td>Deposit</td><td>$100.00</td><td class="gold">$30.00</td><td>$70.00</td></tr>
+        <tr><td>Deposit</td><td>$1,000.00</td><td class="gold">$300.00</td><td>$700.00</td></tr>
+        <tr><td>Transfer</td><td>$500.00</td><td class="gold">$150.00</td><td>$350.00</td></tr>
+        <tr><td>Withdrawal</td><td>$2,000.00</td><td class="gold">$600.00</td><td>$1,400.00</td></tr>
+      </tbody>
+    </table>
+    <p>Fees are non-refundable under all circumstances, except where a withdrawal is rejected by the admin team, in which case the full gross amount is returned to your balance.</p>
+    <h3>Supported Currencies</h3>
+    <p>Vertix supports deposits in the following 20 currencies, all converted to USD at prevailing exchange rates:</p>
+    <ul style="columns:2;column-gap:2rem">
+      <li>USD — US Dollar</li>
+      <li>EUR — Euro</li>
+      <li>GBP — British Pound</li>
+      <li>CAD — Canadian Dollar</li>
+      <li>AUD — Australian Dollar</li>
+      <li>JPY — Japanese Yen</li>
+      <li>CHF — Swiss Franc</li>
+      <li>AED — UAE Dirham</li>
+      <li>SAR — Saudi Riyal</li>
+      <li>INR — Indian Rupee</li>
+      <li>NGN — Nigerian Naira</li>
+      <li>GHS — Ghanaian Cedi</li>
+      <li>KES — Kenyan Shilling</li>
+      <li>ZAR — South African Rand</li>
+      <li>BRL — Brazilian Real</li>
+      <li>MXN — Mexican Peso</li>
+      <li>EGP — Egyptian Pound</li>
+      <li>TZS — Tanzanian Shilling</li>
+      <li>UGX — Ugandan Shilling</li>
+      <li>XOF — West African CFA Franc</li>
+    </ul>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <h2>6. Deposits</h2>
+    <p>Users may deposit funds into their Vertix account using the following methods:</p>
+    <ul>
+      <li><strong>PayPal</strong> — Instant redirect to PayPal checkout. Reference your Vertix account number in the payment notes.</li>
+      <li><strong>Bank Transfer</strong> — Manual wire transfer to Vertix's designated bank account. Include your VTX account number as the transfer reference.</li>
+    </ul>
+    <p>Deposits are subject to the 30% service fee. The net amount after fee deduction is credited to your Vertix balance. Vertix does not guarantee any specific processing timeline for bank transfers. Once deposited, funds cannot be reversed.</p>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <h2>7. Internal Transfers</h2>
+    <p>You may transfer funds to any other Vertix account holder using their VTX Account Number. Transfer conditions:</p>
+    <ul>
+      <li>Minimum transfer amount: $5.00 USD</li>
+      <li>Transfers are instant and irreversible once confirmed</li>
+      <li>A 30% service fee applies — the recipient receives 70% of the sent amount</li>
+      <li>You must have sufficient balance to cover the full transfer amount</li>
+      <li>Transfers to yourself or to the same account are not permitted</li>
+    </ul>
+    <p>Vertix is not responsible for transfers made to incorrect account numbers. Always verify the recipient's name displayed before confirming any transfer.</p>
+  </section>
+
+  <!-- 8 -->
+  <section id="s8">
+    <h2>8. Withdrawal Policy</h2>
+    <p>Users may request withdrawal of their balance to an external bank account subject to the following conditions:</p>
+    <ul>
+      <li>Minimum withdrawal amount: $10.00 USD</li>
+      <li>A 30% service fee applies to all withdrawal amounts</li>
+      <li>Funds are deducted from your balance immediately upon submission</li>
+      <li>All withdrawals are subject to manual review and approval by the Vertix admin team</li>
+      <li>Approved withdrawals are processed within 1–5 business days</li>
+      <li>Rejected withdrawals result in a full refund to your Vertix balance</li>
+    </ul>
+    <p>Vertix reserves the right to reject any withdrawal request deemed suspicious or in violation of these Terms without providing specific reasons.</p>
+  </section>
+
+  <!-- 9 -->
+  <section id="s9">
+    <h2>9. Withdrawal Verification Process</h2>
+    <p>For the security of all users, Vertix employs a <strong>3-step verification system</strong> prior to submitting any withdrawal request. This process is designed to prevent unauthorized withdrawals and protect your funds.</p>
+    <div class="highlight"><p>🔐 All three verification codes must be obtained from the Vertix Admin via the in-platform Admin Chat before a withdrawal can be submitted.</p></div>
+    <h3>Step 1 — Withdrawal Token</h3>
+    <p>Contact the Vertix Admin via Admin Chat and request your <strong>Withdrawal Token</strong>. This 8-character alphanumeric code is unique to your account and single-use. Once issued, enter it in the withdrawal form Step 1 field.</p>
+    <h3>Step 2 — Winner Code</h3>
+    <p>After successfully verifying your Withdrawal Token, request your <strong>Winner Code</strong> from Admin Chat. This 8-character code confirms your identity and account eligibility for withdrawal.</p>
+    <h3>Step 3 — State Pin</h3>
+    <p>The final step requires a <strong>6-character State Pin</strong> issued by the admin team. Once all three codes are validated, your withdrawal request is submitted for admin approval.</p>
+    <p>Each code is single-use and expires immediately after use. Codes cannot be reused or transferred. If a code expires or is lost, you must request a new one from Admin Chat.</p>
+  </section>
+
+  <!-- 10 -->
+  <section id="s10">
+    <h2>10. Prohibited Activities</h2>
+    <p>The following activities are strictly prohibited on the Vertix Platform:</p>
+    <ul>
+      <li>Money laundering, terrorist financing, or any illegal financial activity</li>
+      <li>Creating multiple accounts to circumvent restrictions or fees</li>
+      <li>Sharing, selling, or transferring your account to any third party</li>
+      <li>Attempting to reverse-engineer, hack, or compromise the Platform</li>
+      <li>Submitting false or fraudulent transaction information</li>
+      <li>Using the Platform for gambling, Ponzi schemes, or pyramid structures</li>
+      <li>Harassing or threatening Vertix staff, agents, or other users</li>
+      <li>Circumventing the withdrawal verification process through any means</li>
+    </ul>
+    <p>Violation of any prohibited activity may result in immediate account suspension, fund freezing, and potential legal action without prior notice.</p>
+  </section>
+
+  <!-- 11 -->
+  <section id="s11">
+    <h2>11. Account Suspension &amp; Termination</h2>
+    <p>Vertix reserves the right to suspend, freeze, or permanently terminate any account at its sole discretion, including but not limited to:</p>
+    <ul>
+      <li>Suspected fraud, unauthorized activity, or security breach</li>
+      <li>Violation of any provision of these Terms</li>
+      <li>Regulatory compliance requirements</li>
+      <li>Extended periods of inactivity (12+ months)</li>
+      <li>Failure to provide required verification documents upon request</li>
+    </ul>
+    <p>In the case of a suspended or frozen account, access to funds may be restricted pending investigation. Vertix will make reasonable efforts to notify the account holder, though this is not guaranteed in all circumstances.</p>
+  </section>
+
+  <!-- 12 -->
+  <section id="s12">
+    <h2>12. Liability Disclaimer</h2>
+    <p>To the maximum extent permitted by applicable law, Vertix and its affiliates, directors, officers, employees, and agents shall not be liable for any:</p>
+    <ul>
+      <li>Indirect, incidental, or consequential damages arising from use of the Platform</li>
+      <li>Loss of funds due to user error, forgotten credentials, or unauthorized access caused by negligence</li>
+      <li>Interruption or unavailability of the Platform due to technical issues</li>
+      <li>Losses resulting from fluctuations in currency exchange rates</li>
+      <li>Decisions made by the admin team regarding account management</li>
+    </ul>
+    <p>The Platform is provided "as is" without warranties of any kind, either express or implied. Vertix does not warrant uninterrupted, error-free service.</p>
+  </section>
+
+  <!-- 13 -->
+  <section id="s13">
+    <h2>13. Privacy Policy</h2>
+    <p>Vertix collects and processes your personal information (name, email, phone, financial data) for the purpose of providing and improving our services, complying with legal obligations, and communicating with you about your account.</p>
+    <p>We do not sell, rent, or share your personal data with third parties except as required by law or with your explicit consent. All data is stored securely and encrypted in transit.</p>
+    <p>You have the right to request access to, correction of, or deletion of your personal data. Contact <strong>support@vertix.com</strong> for any privacy-related requests.</p>
+  </section>
+
+  <!-- 14 -->
+  <section id="s14">
+    <h2>14. Governing Law</h2>
+    <p>These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Vertix is registered. Any disputes arising from these Terms or use of the Platform shall be subject to the exclusive jurisdiction of the competent courts in that jurisdiction.</p>
+    <p>If any provision of these Terms is found to be unenforceable or invalid, the remaining provisions shall continue in full force and effect.</p>
+    <p>For questions, concerns, or legal notices, contact us at:<br><strong>Email:</strong> support@vertix.com<br><strong>Subject:</strong> Legal / Terms Inquiry</p>
+  </section>
+
+  <div style="text-align:center;padding:2rem;background:var(--navy2);border-radius:10px;border:1px solid rgba(255,255,255,.06)">
+    <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);margin-bottom:.5rem">Questions about these Terms?</div>
+    <p style="color:var(--muted);font-size:.84rem;margin-bottom:1.2rem">Our support team is available 24/7 through the in-platform Admin Chat.</p>
+    <a href="auth.html" style="display:inline-block;padding:.75rem 2rem;background:linear-gradient(135deg,#c9a84c,#e8c96a);color:#080c18;border-radius:5px;font-weight:700;font-size:.85rem;">Create Your Account →</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="f-logo">Vert<span>ix</span></div>
+  <p style="margin:.4rem 0">© 2026 Vertix Digital Bank. All rights reserved. | 7 Years of Trusted Banking</p>
+  <p><a href="index.html">Home</a> &nbsp;·&nbsp; <a href="auth.html">Sign In</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a></p>
+</footer>
+
+</body>
+</html>
